@@ -1,0 +1,24 @@
+# Firmware belongs to ASUS and ITE and must never get into this repository
+/firmware/
+*.bin
+*.BIN
+*.rom
+*.zip
+*.300
+*.3[0-9][0-9]
+
+# Release files are built locally
+/dist/
+
+# What the independent implementations write while running (contains bytes of the firmware)
+*.csv
+/independent-implementations/*/*.txt
+/independent-implementations/*/*.json
+
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
