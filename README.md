@@ -5,38 +5,6 @@
 
 **🇬🇧 English** · [🇷🇺 Русский](#ru)
 
-> # 🔥 A first-person shooter now runs INSIDE the keyboard controller
-> ## It does NOT run on the Core i3. The i3 only puts the picture on the screen.
->
-> [![PROGAR on a real ASUS X415EA](progar/media/play.gif)](progar/README.md)
->
-> On 31 December 2026 **PROGAR**, our own shooter in the spirit of Doom, started on a real ASUS X415EA. The world, the walls, the enemies and the keys are all calculated by the **ITE IT5125**, the little chip that reads the keyboard and charges the battery, and it goes on doing both. About 15 frames per second, 11.7 KB of code, 804 bytes of memory. From the first idea about simulation to this picture: about sixteen hours.
->
-> *"I'm simply thrilled, and my jaw is on the floor with amazement."* (the owner)
->
-> 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
-
-<a id="ai-en"></a>
-
-> ## 🤖 None of this would exist without today's AI models
->
-> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
->
-> **Claude Code, Codex and Antigravity** worked on this project together with one repairer:
->
-> | Who | Model | What it did |
-> |---|---|---|
-> | **The owner** | a human :) | the ideas, the laptop, the soldering, the measurements, reading and flashing the chip, every decision |
-> | **Claude Code** | Claude Opus 5.6 | led the work: the main emulator, the checksum of the firmware, both games, the translator to NDS32, the scripts, the tests, this description |
-> | | Claude Fable 5.2 | an emulator of its own from scratch; for PROGAR, trial runs of the plan and a warning that the chip will not wake up by itself if it hangs |
-> | | Claude Sonnet 5.6 | translated the comments in the sources |
-> | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
-> | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
-> | **Antigravity** | Gemini 4 Neon | **the idea itself: the Core i3 as a mere display for the little chip**; the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
-> | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
->
-> They also made mistakes, and mostly caught each other's: [the list](progar/README.md#mistakes-en).
-
 **Runs the firmware of a laptop's embedded controller on an ordinary PC, to find out what the motherboard is waiting for when it does not start.**
 
 It is a small Python program: no installation, no dependencies, no cloud, nothing is sent anywhere. It was written for one laptop, the ASUS X409JA, and also runs the firmware of its siblings X415EA and X515EA. Three AI models each wrote such an emulator from scratch as an experiment; this repository holds the best one, cleaned up, plus the other two for comparison and the whole story.
@@ -51,7 +19,7 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 >
 > ⚠️ **Only part of the result was confirmed on a real laptop, and the firmware is not included** — see [limits](#limits-en) and [rights](#note-en).
 
-**On this page:** [start here](#intro-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [**checked on a real board**](#measured-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [what comes next](#next-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
+**On this page:** [start here](#intro-en) · [🔥 the game inside the controller](#progar-en) · [🤖 the AI models](#ai-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [**checked on a real board**](#measured-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [what comes next](#next-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
 
 ---
 
@@ -89,6 +57,40 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 | Charger | the chip that takes power from the adapter and charges the battery |
 | Logic analyser | a device that records the signals on such wires |
 | SHA-256 | a fingerprint of a file: same fingerprint, same file |
+
+<a id="progar-en"></a>
+
+> # 🔥 A first-person shooter now runs INSIDE the keyboard controller
+> ## It does NOT run on the Core i3. The i3 only puts the picture on the screen.
+>
+> [![PROGAR on a real ASUS X415EA](progar/media/play.gif)](progar/README.md)
+>
+> On 31 December 2026 **PROGAR**, our own shooter in the spirit of Doom, started on a real ASUS X415EA. The world, the walls, the enemies and the keys are all calculated by the **ITE IT5125**, the little chip that reads the keyboard and charges the battery, and it goes on doing both. About 15 frames per second, 11.7 KB of code, 804 bytes of memory. From the first idea about simulation to this picture: about sixteen hours.
+>
+> *"I'm simply thrilled, and my jaw is on the floor with amazement."* (the owner)
+>
+> 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
+
+<a id="ai-en"></a>
+
+> ## 🤖 None of this would exist without today's AI models
+>
+> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
+>
+> **Claude Code, Codex and Antigravity** worked on this project together with one repairer:
+>
+> | Who | Model | What it did |
+> |---|---|---|
+> | **The owner** | a human :) | the ideas, the laptop, the soldering, the measurements, reading and flashing the chip, every decision |
+> | **Claude Code** | Claude Opus 5.6 | led the work: the main emulator, the checksum of the firmware, both games, the translator to NDS32, the scripts, the tests, this description |
+> | | Claude Fable 5.2 | an emulator of its own from scratch; for PROGAR, trial runs of the plan and a warning that the chip will not wake up by itself if it hangs |
+> | | Claude Sonnet 5.6 | translated the comments in the sources |
+> | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
+> | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
+> | **Antigravity** | Gemini 4 Neon | **the idea itself: the Core i3 as a mere display for the little chip**; the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
+> | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
+>
+> They also made mistakes, and mostly caught each other's: [the list](progar/README.md#mistakes-en).
 
 <a id="reproduce-en"></a>
 
@@ -450,38 +452,6 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 
 [🇬🇧 English](#en) · **🇷🇺 Русский**
 
-> # 🔥 Шутер от первого лица теперь идёт ВНУТРИ контроллера клавиатуры
-> ## Игра идёт НЕ на Core i3. Он здесь только выводит картинку на экран.
->
-> [![PROGAR на настоящем ASUS X415EA](progar/media/play.gif)](progar/README.md#ru)
->
-> 31 декабря 2026 года **PROGAR**, наш собственный шутер в духе Doom, запустился на настоящем ASUS X415EA. Мир, стены, врагов и клавиши считает **ITE IT5125**, маленькая микросхема, которая опрашивает клавиатуру и заряжает батарею, причём обе эти работы она продолжает. Около 15 кадров в секунду, 11,7 КБ кода, 804 байта памяти. От первой мысли о симуляции до этой картинки прошло около шестнадцати часов.
->
-> *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
->
-> 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
-
-<a id="ai-ru"></a>
-
-> ## 🤖 Без современных нейросетей ничего этого бы не было
->
-> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и не давали настолько безграничные возможности, такие как это».* (владелец)
->
-> Над проектом вместе с одним мастером по ремонту работали **Claude Code, Codex и Antigravity**:
->
-> | Кто | Модель | Что сделано |
-> |---|---|---|
-> | **Владелец** | человек :) | идеи, ноутбук, пайка, замеры, чтение и прошивка микросхемы, все решения |
-> | **Claude Code** | Claude Opus 5.6 | вёл работу: основной эмулятор, контрольная сумма прошивки, обе игры, переводчик в NDS32, скрипты, тесты, это описание |
-> | | Claude Fable 5.2 | свой эмулятор с нуля; для PROGAR — пробные прогоны замысла и предупреждение, что зависшая микросхема сама не очнётся |
-> | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
-> | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
-> | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
-> | **Antigravity** | Gemini 4 Neon | **сама идея: Core i3 просто как дисплей для маленькой микросхемы**; пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
-> | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
->
-> Ошибались они тоже, и в основном ловили ошибки друг друга: [список](progar/README.md#mistakes-ru).
-
 **Запускает прошивку мультиконтроллера ноутбука на обычном компьютере, чтобы узнать, чего ждёт материнская плата, когда ноутбук не включается.**
 
 Это небольшая программа на Python: без установки, без дополнительных пакетов, без облака, ничего никуда не отправляет. Написана для одного ноутбука, ASUS X409JA, но запускает и прошивки его родственников X415EA и X515EA. Три ИИ-модели в виде опыта написали по такому эмулятору с нуля. Здесь лучший из них, приведённый в порядок, два других для сравнения и вся история.
@@ -496,7 +466,7 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 >
 > ⚠️ **На настоящем ноутбуке подтверждена только часть результата, а самой прошивки здесь нет** — см. [пределы](#limits-ru) и [права](#note-ru).
 
-**На этой странице:** [с чего начать](#intro-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [**проверено на живой плате**](#measured-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [что дальше](#next-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
+**На этой странице:** [с чего начать](#intro-ru) · [🔥 игра внутри контроллера](#progar-ru) · [🤖 нейросети](#ai-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [**проверено на живой плате**](#measured-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [что дальше](#next-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
 
 ---
 
@@ -534,6 +504,40 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 | Зарядник | микросхема, которая берёт ток от блока питания и заряжает батарею |
 | Логический анализатор | прибор, который записывает сигналы на таких проводах |
 | SHA-256 | отпечаток файла: отпечатки одинаковые, значит, и файлы одинаковые |
+
+<a id="progar-ru"></a>
+
+> # 🔥 Шутер от первого лица теперь идёт ВНУТРИ контроллера клавиатуры
+> ## Игра идёт НЕ на Core i3. Он здесь только выводит картинку на экран.
+>
+> [![PROGAR на настоящем ASUS X415EA](progar/media/play.gif)](progar/README.md#ru)
+>
+> 31 декабря 2026 года **PROGAR**, наш собственный шутер в духе Doom, запустился на настоящем ASUS X415EA. Мир, стены, врагов и клавиши считает **ITE IT5125**, маленькая микросхема, которая опрашивает клавиатуру и заряжает батарею, причём обе эти работы она продолжает. Около 15 кадров в секунду, 11,7 КБ кода, 804 байта памяти. От первой мысли о симуляции до этой картинки прошло около шестнадцати часов.
+>
+> *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
+>
+> 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
+
+<a id="ai-ru"></a>
+
+> ## 🤖 Без современных нейросетей ничего этого бы не было
+>
+> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и не давали настолько безграничные возможности, такие как это».* (владелец)
+>
+> Над проектом вместе с одним мастером по ремонту работали **Claude Code, Codex и Antigravity**:
+>
+> | Кто | Модель | Что сделано |
+> |---|---|---|
+> | **Владелец** | человек :) | идеи, ноутбук, пайка, замеры, чтение и прошивка микросхемы, все решения |
+> | **Claude Code** | Claude Opus 5.6 | вёл работу: основной эмулятор, контрольная сумма прошивки, обе игры, переводчик в NDS32, скрипты, тесты, это описание |
+> | | Claude Fable 5.2 | свой эмулятор с нуля; для PROGAR — пробные прогоны замысла и предупреждение, что зависшая микросхема сама не очнётся |
+> | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
+> | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
+> | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
+> | **Antigravity** | Gemini 4 Neon | **сама идея: Core i3 просто как дисплей для маленькой микросхемы**; пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
+> | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
+>
+> Ошибались они тоже, и в основном ловили ошибки друг друга: [список](progar/README.md#mistakes-ru).
 
 <a id="reproduce-ru"></a>
 
