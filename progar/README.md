@@ -35,7 +35,7 @@ There is a second game on the same chip, **WIRE**: a wire that grows from drops 
 > | | Claude Sonnet 5.6 | translated the comments in the sources |
 > | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
 > | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
-> | **Antigravity** | Gemini 4 Neon | the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
+> | **Antigravity** | Gemini 4 Neon | **the idea itself: the Core i3 as a mere display for the little chip**; the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
 > | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
 >
 > They also made mistakes, and mostly caught each other's: [the list](#mistakes-en).
@@ -289,7 +289,7 @@ Your own game: change [`src/progar.c`](src/progar.c) (the world) and [`src/draw.
 ## Our mistakes, so that you do not repeat them
 
 - **The first memory map was wrong.** A 13-second run showed two free holes. One of them belonged to the data of the battery and to tables of the firmware. A second AI model, Astra, found it by reading the code instead of watching it.
-- **"64 KB of RAM" from a chat answer was not confirmed.** The firmware behaves as if there were 6 KB, and we planned for 6.
+- **"64 KB of RAM" from the first chat with Gemini Neon was not confirmed.** The firmware behaves as if there were 6 KB, and we planned for 6.
 - **The picture would have torn at every turn.** The view changed in the middle of a frame. Random keys with memory checks found it in a second.
 - **Enemies did not see the player past a corner,** because a step of the ray was rounded.
 - **Two of the ten enemies never appeared:** there was room for eight.
@@ -310,7 +310,9 @@ Your own game: change [`src/progar.c`](src/progar.c) (the world) and [`src/draw.
 | **09:55** | **the first start of PROGAR** |
 | 10:01 | the video |
 
-So from the first idea about simulation to a shooter inside the controller took about sixteen hours, and the game itself less than an hour and a half. The laptop, the soldering, the flashing and the decisions are the owner's. Who of the AI models did what is [at the top of this page](#ai-en). The idea to use the Core i3 as a mere display came from an AI chat that the owner showed us; which model it was, we do not know.
+So from the first idea about simulation to a shooter inside the controller took about sixteen hours, and the game itself less than an hour and a half. The laptop, the soldering, the flashing and the decisions are the owner's. Who of the AI models did what is [at the top of this page](#ai-en).
+
+**Where the idea came from.** The owner asked **Gemini Neon** how to do without any external devices, with nothing but the laptop and its own screen. The controller has no wires to the pixels, so on its own it could only blink the backlight in Morse code. Playing music on the inductors of the board was considered too. Then Neon proposed what became PROGAR: let the controller calculate the whole game, and let the mighty Core i3 humbly draw what it is told.
 
 <a id="guest-en"></a>
 
@@ -367,7 +369,7 @@ PROGAR — наша собственная игра в духе классиче
 > | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
 > | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
 > | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
-> | **Antigravity** | Gemini 4 Neon | пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
+> | **Antigravity** | Gemini 4 Neon | **сама идея: Core i3 просто как дисплей для маленькой микросхемы**; пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
 > | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
 >
 > Ошибались они тоже, и в основном ловили ошибки друг друга: [список](#mistakes-ru).
@@ -621,7 +623,7 @@ python make_usb.py game E:\
 ## Наши ошибки, чтобы вы их не повторяли
 
 - **Первая карта памяти была неверной.** Прогон на 13 секунд показал две свободные дырки. Одна из них принадлежала данным батареи и таблицам прошивки. Нашла это вторая модель, Astra: она читала код, а не наблюдала за ним.
-- **«64 КБ памяти» из ответа чата не подтвердились.** Прошивка ведёт себя так, будто их 6, и мы рассчитывали на 6.
+- **«64 КБ памяти» из первого чата с Gemini Neon не подтвердились.** Прошивка ведёт себя так, будто их 6, и мы рассчитывали на 6.
 - **Картинка рвалась бы на каждом повороте.** Взгляд менялся посреди кадра. Случайные клавиши с проверкой памяти нашли это за секунду.
 - **Враги не видели игрока из-за угла,** потому что шаг луча округлялся.
 - **Двое из десяти врагов не появлялись:** места хватало на восьмерых.
@@ -642,7 +644,9 @@ python make_usb.py game E:\
 | **09:55** | **первый запуск PROGAR** |
 | 10:01 | видео |
 
-От первой мысли о симуляции до шутера внутри мультиконтроллера прошло около шестнадцати часов, а на саму игру ушло меньше полутора. Ноутбук, пайка, прошивка и решения — владельца. Что сделала какая модель — [вверху страницы](#ai-ru). Мысль использовать Core i3 просто как дисплей пришла из чата с ИИ, который владелец показал; какая это была модель, мы не знаем.
+От первой мысли о симуляции до шутера внутри мультиконтроллера прошло около шестнадцати часов, а на саму игру ушло меньше полутора. Ноутбук, пайка, прошивка и решения — владельца. Что сделала какая модель — [вверху страницы](#ai-ru).
+
+**Откуда взялась идея.** Владелец попросил **Gemini Neon** подкинуть идей, как обойтись без внешних устройств, одним ноутбуком и его родным экраном. До пикселей у мультиконтроллера проводов нет, так что сам он мог бы разве что мигать подсветкой азбукой Морзе. Была ещё мысль играть музыку на дросселях платы. И тогда Neon предложила то, что стало PROGAR: пусть всю игру считает мультиконтроллер, а могучий Core i3 смиренно рисует, что ему скажут.
 
 <a id="guest-ru"></a>
 

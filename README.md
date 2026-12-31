@@ -32,7 +32,7 @@
 > | | Claude Sonnet 5.6 | translated the comments in the sources |
 > | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
 > | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
-> | **Antigravity** | Gemini 4 Neon | the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
+> | **Antigravity** | Gemini 4 Neon | **the idea itself: the Core i3 as a mere display for the little chip**; the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
 > | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
 >
 > They also made mistakes, and mostly caught each other's: [the list](progar/README.md#mistakes-en).
@@ -477,7 +477,7 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 > | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
 > | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
 > | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
-> | **Antigravity** | Gemini 4 Neon | пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
+> | **Antigravity** | Gemini 4 Neon | **сама идея: Core i3 просто как дисплей для маленькой микросхемы**; пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
 > | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
 >
 > Ошибались они тоже, и в основном ловили ошибки друг друга: [список](progar/README.md#mistakes-ru).
