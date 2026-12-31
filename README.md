@@ -352,7 +352,7 @@ What we tried here is a combination: a full run of one NDS32 EC firmware against
 - **Pin meanings are guesses** from behaviour. The names in the output were not probed on the board.
 - **One family.** All five firmware versions of the X409JA from asus.com are recognised, and four of the X415EA and X515EA. For those four the laptop around the firmware is still the invented X409JA, except in `measured`. Other laptops need work: see [below](#dev-en).
 - Run only on Windows 11 with Python 3.14. For Python 3.10 only the syntax was checked; Linux and macOS were not tried.
-- Not modelled: sleep, fan, temperature sensors, the chip's own watchdog, a reset by holding the power button.
+- Not modelled: sleep, the fan, the temperature of the processor, the chip's own watchdog, a reset by holding the power button. The temperature sensor of the board exists only in `measured`. Sleep and the fan were recorded on a real board, see [the measurement](docs/MEASUREMENT.md#rest-en); modelling them is the job of the coming [laptop simulator](#next-en).
 - The NDS32 core was not compared with a reference emulator. The indirect evidence: two independent cores agree on every instruction of this code, and in the third one mistake was found, [in a place these runs never reach](independent-implementations/README.md).
 - The owner did not check every key. Whether "." and "Num ." are silent on a real laptop before it reports that it is ready, for example in the BIOS setup, was not tried.
 
@@ -763,7 +763,7 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 - **Назначение ножек — догадки** по поведению. На плате их никто не проверял.
 - **Одно семейство.** Узнаются все пять версий прошивки X409JA с сайта ASUS и четыре — X415EA и X515EA. Для этих четырёх ноутбук вокруг прошивки всё ещё придуманный X409JA, кроме команды `measured`. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
 - Запускали только в Windows 11 с Python 3.14. Для Python 3.10 проверен лишь синтаксис; Linux и macOS не пробовали.
-- Не изображены: сон, вентилятор, датчики температуры, собственный сторож микросхемы, сброс долгим удержанием кнопки.
+- Не изображены: сон, вентилятор, температура процессора, собственный сторож микросхемы, сброс долгим удержанием кнопки. Датчик температуры платы есть только в `measured`. Сон и вентилятор мы сняли с живой платы, их записи — в [описании съёмки](docs/MEASUREMENT.md#rest-ru), а изображать их будет [симулятор ноутбука](#next-ru).
 - Ядро NDS32 с эталонным эмулятором не сравнивалось. Косвенное подтверждение: два независимых ядра согласны на каждой команде этого кода, а в третьем нашлась одна ошибка, [в месте, до которого прогоны не доходят](independent-implementations/README.md#ru).
 - Каждую клавишу владелец не проверял. Молчат ли «.» и «Num .» на настоящем ноутбуке, пока он не сообщил о готовности, например в настройках BIOS, не пробовали.
 
