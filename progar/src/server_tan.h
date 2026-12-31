@@ -1,5 +1,5 @@
 // Server-tan is a character of Rom1ko315, the owner of this project, created with the help of AI (Claude).
-// She is not covered by the MIT license. Generated from her drawing in zhelezo-os, do not edit by hand.
+// Her license is CC BY 4.0, not MIT. Generated from her drawing in zhelezo-os, do not edit by hand.
 #pragma once
 enum { TAN = 52 };
 static const u32 tan_paint[15] = {0xFFFFFF, 0xFFE9DC, 0xFFD7D2, 0xE8D7D3, 0x7BB8FE, 0x95B7E6, 0x76D2C4, 0x8C9BC3, 0x976790, 0x43365A, 0x2E2444, 0x2B2140, 0x2B1F40, 0x000055, 0x000000};

@@ -32,7 +32,7 @@ The projects listed under "Related work" in the README were only read. Nothing f
 ## PROGAR
 
 The game, its level and its pictures were made for this project. No code or data of id Software or of any other game is used.
-`progar/src/server_tan.h` shows Server-tan from [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). She (her name, her look, her drawings) is a character of [Rom1ko315](https://github.com/Rom1ko315), the owner of this project, created with the help of AI (Claude); she is not covered by the MIT license.
+`progar/src/server_tan.h` shows Server-tan from [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). She (her name, her look, her drawings) is a character of [Rom1ko315](https://github.com/Rom1ko315), the owner of this project, created with the help of AI (Claude); she is not covered by the MIT license and has her own, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Building from the sources needs Zig (the `ziglang` package), which is not included. The ready files contain only our own code.
 
 ---
@@ -55,5 +55,5 @@ Building from the sources needs Zig (the `ziglang` package), which is not includ
 Проекты из раздела «Похожие проекты» в README только читали. Здесь из них ничего не взято.
 
 **PROGAR.** Игра, уровень и картинки сделаны для этого проекта. Кода и данных id Software или других игр в ней нет.
-В `progar/src/server_tan.h` — Сервер-тян из [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). Она (имя, внешность, рисунки) — персонаж [Rom1ko315](https://github.com/Rom1ko315), владельца этого проекта, создана с помощью ИИ (Claude); лицензия MIT на неё не распространяется.
+В `progar/src/server_tan.h` — Сервер-тян из [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). Она (имя, внешность, рисунки) — персонаж [Rom1ko315](https://github.com/Rom1ko315), владельца этого проекта, создана с помощью ИИ (Claude); лицензия MIT на неё не распространяется, у неё своя, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru).
 Для сборки из исходников нужен Zig (пакет `ziglang`), здесь его нет. В готовых файлах только наш код.
