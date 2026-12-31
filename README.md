@@ -16,6 +16,27 @@
 >
 > 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
 
+<a id="ai-en"></a>
+
+> ## 🤖 None of this would exist without today's AI models
+>
+> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
+>
+> **Claude Code, Codex and Antigravity** worked on this project together with one repairer:
+>
+> | Who | Model | What it did |
+> |---|---|---|
+> | **The owner** | a human :) | the ideas, the laptop, the soldering, the measurements, reading and flashing the chip, every decision |
+> | **Claude Code** | Claude Opus 5.6 | led the work: the main emulator, the checksum of the firmware, both games, the translator to NDS32, the scripts, the tests, this description |
+> | | Claude Fable 5.2 | an emulator of its own from scratch; for PROGAR, trial runs of the plan and a warning that the chip will not wake up by itself if it hangs |
+> | | Claude Sonnet 5.6 | translated the comments in the sources |
+> | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
+> | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
+> | **Antigravity** | Gemini 4 Neon | the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
+> | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
+>
+> They also made mistakes, and mostly caught each other's: [the list](progar/README.md#mistakes-en).
+
 **Runs the firmware of a laptop's embedded controller on an ordinary PC, to find out what the motherboard is waiting for when it does not start.**
 
 It is a small Python program: no installation, no dependencies, no cloud, nothing is sent anywhere. It was written for one laptop, the ASUS X409JA, and also runs the firmware of its siblings X415EA and X515EA. Three AI models each wrote such an emulator from scratch as an experiment; this repository holds the best one, cleaned up, plus the other two for comparison and the whole story.
@@ -439,6 +460,27 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 > *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
 >
 > 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+
+<a id="ai-ru"></a>
+
+> ## 🤖 Без современных нейросетей ничего этого бы не было
+>
+> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и не давали настолько безграничные возможности, такие как это».* (владелец)
+>
+> Над проектом вместе с одним мастером по ремонту работали **Claude Code, Codex и Antigravity**:
+>
+> | Кто | Модель | Что сделано |
+> |---|---|---|
+> | **Владелец** | человек :) | идеи, ноутбук, пайка, замеры, чтение и прошивка микросхемы, все решения |
+> | **Claude Code** | Claude Opus 5.6 | вёл работу: основной эмулятор, контрольная сумма прошивки, обе игры, переводчик в NDS32, скрипты, тесты, это описание |
+> | | Claude Fable 5.2 | свой эмулятор с нуля; для PROGAR — пробные прогоны замысла и предупреждение, что зависшая микросхема сама не очнётся |
+> | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
+> | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
+> | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
+> | **Antigravity** | Gemini 4 Neon | пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
+> | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
+>
+> Ошибались они тоже, и в основном ловили ошибки друг друга: [список](progar/README.md#mistakes-ru).
 
 **Запускает прошивку мультиконтроллера ноутбука на обычном компьютере, чтобы узнать, чего ждёт материнская плата, когда ноутбук не включается.**
 

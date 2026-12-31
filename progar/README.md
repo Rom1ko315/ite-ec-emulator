@@ -19,6 +19,27 @@ PROGAR is our own game in the spirit of the classic shooters of the nineties: co
 
 There is a second game on the same chip, **WIRE**: a wire that grows from drops of solder and must not touch itself.
 
+<a id="ai-en"></a>
+
+> ## 🤖 None of this would exist without today's AI models
+>
+> *"This would have been impossible if modern neural networks were not so amazing and did not give such boundless possibilities, like this one."* (the owner)
+>
+> **Claude Code, Codex and Antigravity** worked on this project together with one repairer:
+>
+> | Who | Model | What it did |
+> |---|---|---|
+> | **The owner** | a human :) | the ideas, the laptop, the soldering, the measurements, reading and flashing the chip, every decision |
+> | **Claude Code** | Claude Opus 5.6 | led the work: the main emulator, the checksum of the firmware, both games, the translator to NDS32, the scripts, the tests, this description |
+> | | Claude Fable 5.2 | an emulator of its own from scratch; for PROGAR, trial runs of the plan and a warning that the chip will not wake up by itself if it hangs |
+> | | Claude Sonnet 5.6 | translated the comments in the sources |
+> | | the built-in advisor (its model is not shown to us) | demanded a read-only test first, and a check of the memory on exactly the firmware that would be flashed |
+> | **Codex** | GPT-6.3 Astra | an emulator of its own from scratch; found that our first memory map would have spoiled the data of the battery; found the place for the call and the map of the keys; listened to the video and made the subtitles |
+> | **Antigravity** | Gemini 4 Neon | the pause when the processor is hot; found two enemies that never appeared, a torn frame and a menu without a way back |
+> | | Gemini 4 Carbon | compared the ways to send a frame to the i3; warned that the BIOS may move the shared window; found that the read-only test could give a false "all clear" |
+>
+> They also made mistakes, and mostly caught each other's: [the list](#mistakes-en).
+
 **On this page:** [who does what](#who-en) · [why this is surprising](#why-en) · [how it is built](#how-en) · [the tricks](#tricks-en) · [**repeat it yourself**](#repeat-en) · [other firmware](#port-en) · [what is proven](#proof-en) · [our mistakes](#mistakes-en) · [timeline](#time-en) · [guest](#guest-en) · [rights and risks](#risk-en)
 
 ---
@@ -289,7 +310,7 @@ Your own game: change [`src/progar.c`](src/progar.c) (the world) and [`src/draw.
 | **09:55** | **the first start of PROGAR** |
 | 10:01 | the video |
 
-So from the first idea about simulation to a shooter inside the controller took about sixteen hours, and the game itself less than an hour and a half. The laptop, the soldering, the flashing and the decisions are the owner's. The code was written by Claude; Astra, Gemini Neon, Gemini Carbon and Fable were asked for advice and criticism.
+So from the first idea about simulation to a shooter inside the controller took about sixteen hours, and the game itself less than an hour and a half. The laptop, the soldering, the flashing and the decisions are the owner's. Who of the AI models did what is [at the top of this page](#ai-en). The idea to use the Core i3 as a mere display came from an AI chat that the owner showed us; which model it was, we do not know.
 
 <a id="guest-en"></a>
 
@@ -329,6 +350,27 @@ So from the first idea about simulation to a shooter inside the controller took 
 PROGAR — наша собственная игра в духе классических шутеров девяностых: коридоры внутри горелой платы, паяльный фен, который перегревается, три вида оживших неисправностей, три предохранителя и разъём, до которого надо дойти. **Это не сам Doom:** движок, уровень, враги и картинки свои. В нашем README была шутка «а потом, конечно же, Doom», поэтому в видео владелец так его и называет.
 
 На той же микросхеме есть вторая игра, **WIRE**: провод растёт от капель припоя и не должен коснуться сам себя.
+
+<a id="ai-ru"></a>
+
+> ## 🤖 Без современных нейросетей ничего этого бы не было
+>
+> *«Это было бы невозможно, если бы современные нейросети не были такими потрясающими и не давали настолько безграничные возможности, такие как это».* (владелец)
+>
+> Над проектом вместе с одним мастером по ремонту работали **Claude Code, Codex и Antigravity**:
+>
+> | Кто | Модель | Что сделано |
+> |---|---|---|
+> | **Владелец** | человек :) | идеи, ноутбук, пайка, замеры, чтение и прошивка микросхемы, все решения |
+> | **Claude Code** | Claude Opus 5.6 | вёл работу: основной эмулятор, контрольная сумма прошивки, обе игры, переводчик в NDS32, скрипты, тесты, это описание |
+> | | Claude Fable 5.2 | свой эмулятор с нуля; для PROGAR — пробные прогоны замысла и предупреждение, что зависшая микросхема сама не очнётся |
+> | | Claude Sonnet 5.6 | перевод комментариев в исходниках |
+> | | встроенный советник (какая это модель, нам не показывают) | потребовал сначала пробу только на чтение и проверку памяти именно на той прошивке, которую будут шить |
+> | **Codex** | GPT-6.3 Astra | свой эмулятор с нуля; нашла, что первая наша карта памяти испортила бы данные батареи; нашла место для вызова и карту клавиш; прослушала видео и сделала субтитры |
+> | **Antigravity** | Gemini 4 Neon | пауза при горячем процессоре; двое врагов, которые не появлялись, рваный кадр и меню, в которое нельзя было вернуться |
+> | | Gemini 4 Carbon | сравнение способов передать кадр в i3; предупреждение, что BIOS может сдвинуть общее окно; находка, что проба на чтение могла ложно сообщить «всё чисто» |
+>
+> Ошибались они тоже, и в основном ловили ошибки друг друга: [список](#mistakes-ru).
 
 **На этой странице:** [кто что делает](#who-ru) · [почему это удивительно](#why-ru) · [как устроено](#how-ru) · [ухищрения](#tricks-ru) · [**повторить самому**](#repeat-ru) · [другая прошивка](#port-ru) · [что доказано](#proof-ru) · [наши ошибки](#mistakes-ru) · [хронология](#time-ru) · [гостья](#guest-ru) · [права и риски](#risk-ru)
 
@@ -600,7 +642,7 @@ python make_usb.py game E:\
 | **09:55** | **первый запуск PROGAR** |
 | 10:01 | видео |
 
-От первой мысли о симуляции до шутера внутри мультиконтроллера прошло около шестнадцати часов, а на саму игру ушло меньше полутора. Ноутбук, пайка, прошивка и решения — владельца. Код написал Claude; совет и критику давали Astra, Gemini Neon, Gemini Carbon и Fable.
+От первой мысли о симуляции до шутера внутри мультиконтроллера прошло около шестнадцати часов, а на саму игру ушло меньше полутора. Ноутбук, пайка, прошивка и решения — владельца. Что сделала какая модель — [вверху страницы](#ai-ru). Мысль использовать Core i3 просто как дисплей пришла из чата с ИИ, который владелец показал; какая это была модель, мы не знаем.
 
 <a id="guest-ru"></a>
 
