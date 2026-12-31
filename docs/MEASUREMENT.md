@@ -97,7 +97,7 @@ Never connect the analyser to 19 V, the main supply line, the battery or the coi
 
 ## The points and their signals
 
-These are the pictures by which the owner soldered. On the left is the place on the board, on the right the same place enlarged; the red circle is the point. The coloured dot is the colour of the wire. The signals under them are cut from the real recordings, not drawn by hand.
+These are the pictures by which the owner soldered. The only exception is the orange wire: for it the owner chose a handier point. On the left is the place on the board, on the right the same place enlarged; the red circle is the point. The coloured dot is the colour of the wire. The signals under them are cut from the real recordings, not drawn by hand.
 
 **Reading the signals.** The analyser knows only two states: high and low. On the two bus lines high was 3.3 V by the multimeter; on the others we did not measure it. So the pictures show *when* a line changes, not how many volts it has.
 
@@ -139,13 +139,15 @@ These are the pictures by which the owner soldered. On the left is the place on 
 
 ### CH6 orange: switch on the main supplies
 
-![Point of the command for the main supplies](measurement/points/ch6.jpg)
+![The point that was suggested for the main supplies, not the one that was used](measurement/points/ch6.jpg)
+
+*The picture shows the point the agent had suggested. **The wire was not soldered here.***
 
 **What it is.** An output of the controller, pin E0 in this emulator. High means: switch on the main supplies of the board.
 
 **Why this signal.** It is a decision of the firmware itself, so the emulator must make the same one.
 
-**Why this place.** A narrow strip of bare copper, a jumper on the line, at the edge of the board under the controller. Between this wire and ground there were 3.5 kΩ: not a short, not a break.
+**Why another place.** The suggested one is a narrow strip of bare copper at the edge of the board, and it was awkward to solder to. The owner looked at the board view, found a handier point of the same line and used that. We did not write down which one. For the signal it makes no difference: electrically it is the same line. Between the wire and ground there were 3.5 kΩ: not a short, not a break.
 
 ### CH1 black: the processor may start
 
@@ -544,7 +546,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 
 ## Точки пайки и их сигналы
 
-Это те самые картинки, по которым паял владелец. Слева место на плате, справа оно же крупно, красный кружок — точка. Цветной кружочек показывает цвет провода. Сигналы под ними вырезаны из настоящих записей, а не нарисованы от руки.
+Это те самые картинки, по которым паял владелец. Исключение одно, оранжевый провод: для него владелец выбрал место удобнее. Слева место на плате, справа оно же крупно, красный кружок — точка. Цветной кружочек показывает цвет провода. Сигналы под ними вырезаны из настоящих записей, а не нарисованы от руки.
 
 **Как читать сигналы.** Анализатор различает только два состояния: высокий уровень и низкий. На двух линиях шины высокий — это 3,3 В по мультиметру, на остальных мы его не мерили. Поэтому на картинках видно, *когда* линия переключилась, а не сколько на ней вольт.
 
@@ -586,13 +588,15 @@ The last line shows that the comparison can fail. The decoded words from the wir
 
 ### CH6 оранжевый: включить основные питания
 
-![Точка команды на основные питания](measurement/points/ch6.jpg)
+![Точка, которую предложили для основных питаний, но паяли не к ней](measurement/points/ch6.jpg)
+
+*На картинке точка, которую предложил агент. **Паяли не сюда.***
 
 **Что это.** Выход мультиконтроллера, ножка E0 в этом эмуляторе. Высокий уровень — включить основные питания платы.
 
 **Зачем этот сигнал.** Это решение самой прошивки, значит, и эмулятор должен принять такое же.
 
-**Почему это место.** Узкая полоска голой меди, перемычка на линии, у края платы под мультиконтроллером. Между этим проводом и землёй было 3,5 кОм: не замкнуто и не оборвано.
+**Почему другое место.** Предложенная точка — узкая полоска голой меди у края платы, паяться к ней неудобно. Владелец посмотрел по борде, нашёл на той же линии точку удобнее и взял её. Какую именно, мы не записали. Для сигнала разницы нет: электрически это одна линия. Между проводом и землёй было 3,5 кОм: не замкнуто и не оборвано.
 
 ### CH1 чёрный: процессору можно стартовать
 
