@@ -180,7 +180,7 @@ python -m ec_emulator extract X515EAAS316.zip --out firmware/x515ea309.bin
 python -m ec_emulator measured
 ```
 
-*(The command is newer than the release ZIP 1.0.0: take the code with the green button **Code → Download ZIP**.)*
+The file is BIOS 316 for the X515EA, 8.4 MB, from its support page. [Step by step](docs/MEASUREMENT.md#repeat-en). The command needs version 1.1.0 or newer.
 
 ![The live board: a page built from the recordings, at the moment when the processor starts](docs/measurement/live-start.jpg)
 
@@ -591,7 +591,7 @@ python -m ec_emulator extract X515EAAS316.zip --out firmware/x515ea309.bin
 python -m ec_emulator measured
 ```
 
-*(Команда новее, чем ZIP релиза 1.0.0: возьмите код зелёной кнопкой **Code → Download ZIP**.)*
+Файл — это BIOS 316 для X515EA, 8,4 МБ, со страницы его поддержки. [По шагам](docs/MEASUREMENT.md#repeat-ru). Команда есть начиная с версии 1.1.0.
 
 ![«Живая плата»: страница, собранная по записям, в момент, когда стартует процессор](docs/measurement/live-start.jpg)
 

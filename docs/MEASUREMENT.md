@@ -307,7 +307,7 @@ The published results for the X409JA did not change: `check` still gives 7 of 7,
 No laptop and no analyser needed. You need the firmware. The image that was in the board that night came out of its chip and cannot be published. But ASUS offers a file whose controller firmware says the same words:
 
 1. Download **BIOS 316 for the X515EA** from the support page on asus.com, the file `X515EAAS316.zip`, 8.4 MB. SHA-256 of our copy: `724fa145a4e9c618543b2adacd442f053be9bd5254613aa23e185c040cd58b16`.
-2. Take the code of this repository: the green button **Code → Download ZIP**, or `git clone`. The release ZIP 1.0.0 does not know the command yet.
+2. Download the ZIP from the [latest release](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest) and unpack it. The command needs version 1.1.0 or newer.
 3. In the folder of the repository:
 
 ```
@@ -654,7 +654,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 Ни ноутбук, ни анализатор не нужны, нужна прошивка. Та, что стояла в плате в ту ночь, прочитана из её чипа, публиковать её нельзя. Но на сайте ASUS лежит файл, где прошивка мультиконтроллера говорит те же слова:
 
 1. Скачайте со страницы поддержки на asus.com **BIOS 316 для X515EA**, файл `X515EAAS316.zip`, 8,4 МБ. SHA-256 нашего файла: `724fa145a4e9c618543b2adacd442f053be9bd5254613aa23e185c040cd58b16`.
-2. Возьмите код этого репозитория: зелёная кнопка **Code → Download ZIP** или `git clone`. ZIP из релиза 1.0.0 этой команды ещё не знает.
+2. Скачайте ZIP из [последнего релиза](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest) и распакуйте. Команда есть начиная с версии 1.1.0.
 3. В папке репозитория:
 
 ```
