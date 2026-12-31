@@ -10,7 +10,7 @@
 
 ![PROGAR on a real ASUS X415EA](media/play.gif)
 
-🎬 **[Video with English subtitles, 2:38](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · ⬇️ **[Download everything needed to repeat it](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+🎬 **[Watch the video on YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Download everything needed to repeat it](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
 
 > "I'm simply thrilled, and my jaw is on the floor with amazement."
 > *The owner of this laptop and of this project, 31 December 2026*
@@ -344,7 +344,7 @@ So from the first idea about simulation to a shooter inside the controller took 
 
 ![PROGAR на настоящем ASUS X415EA](media/play.gif)
 
-🎬 **[Видео с английскими субтитрами, 2:38](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · ⬇️ **[Скачать всё, что нужно для повтора](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+🎬 **[Смотреть видео на YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Скачать всё, что нужно для повтора](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
 
 > «Я просто в восторге, и у меня просто челюсть на полу от удивления».
 > *Владелец этого ноутбука и этого проекта, 31 декабря 2026 года*
