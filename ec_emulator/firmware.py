@@ -130,7 +130,9 @@ def stored(folder='firmware'):
 
 
 def title(image):
-    build, _, keyboard = versions.recognise(image)
+    build, _, keyboard, sibling = versions.recognise(image)
+    if sibling:
+        return f'EC {sibling.ec}, written for the ASUS {sibling.board}'
     if build is None:
         return 'unknown image' + (f', with the {keyboard} key table' if keyboard else '')
     if keyboard == 'X515':
@@ -140,9 +142,12 @@ def title(image):
 
 def advice(image):
     """A warning about how far the results can be trusted, or None."""
-    build, addresses, _ = versions.recognise(image)
+    build, addresses, _, sibling = versions.recognise(image)
     if build:
         return None
+    if sibling:
+        return ('This firmware is not for the X409JA. The laptop around it in most commands is still the invented X409JA.\n'
+                '  What was compared with a real board: python -m ec_emulator measured')
     missing = addresses.missing()
     if missing:
         return ('This is not one of the five known versions, and these places were not found in its code:\n  '

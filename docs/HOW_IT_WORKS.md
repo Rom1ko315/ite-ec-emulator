@@ -57,11 +57,11 @@ This is the most important list in the project. If something here is wrong, the 
 | Delay from "rail on" to "power good" | 2 ms (4 ms for I3) | times after the button |
 | Which rail causes which signal | E4 → I1, E0 → I2 and I3 | the sequence in the model. *That the firmware waits for these pins is a fact from its code; what drives them is not* |
 | Chipset answers | 20 ms to the button, 30 ms between its two signals, 10 ms to the release of reset | times |
-| Battery | two cells, 50 %, asks for 2,560 mA and 8,400 mV, maker `ASUSTeK0AA` | registers 14 and 15 carry exactly what the battery asks for; register 39 depends on the seventh character of the maker's name |
+| Battery | two cells, 50 %, asks for 2,560 mA and 8,400 mV, maker `ASUSTeK0AA` | registers 14 and 15 carry what the battery asks for (the X415EA and X515 firmware drops the low bits, and these round numbers do not show it); register 39 depends on the seventh character of the maker's name |
 | Power rating input | code `0x180`, 45 W | the first word, 3F, and the fifth, 3B |
-| Charger | plain memory: gives back what was written | the word 37 when running, see `--status-bit` |
+| Charger | memory that gives back what was written, plus one read-only bit, "adapter present" | the word 37 when running. The bit was [seen on a real board](MEASUREMENT.md#changes-en); without it: `smbus --plain-charger` |
 | Second bus | nobody answers | charging is allowed |
-| Time of a byte on the bus | 90 µs, about 100 kHz | spacing of transfers |
+| Time of a byte on the bus | 90 µs, about 100 kHz. On the X415EA the clock ran at 95 kHz | spacing of transfers |
 | Period of the keyboard scan | 5 ms | nothing visible |
 
 ## Time
@@ -78,7 +78,7 @@ Believe the times that come from the chip's timers more than the others, but non
 2. **Against two other implementations:** `compare.py`, see [REPRODUCE.md](REPRODUCE.md).
 3. **Against other versions of the firmware:** `versions`, five of them, see [VERSIONS.md](VERSIONS.md).
 4. **Against the laptop:** `hardware-check`, five keys.
-5. **Against a logic analyser:** not done yet, [PREDICTION.md](PREDICTION.md).
+5. **Against a logic analyser:** `measured`, twelve recordings from a real X415EA, see [MEASUREMENT.md](MEASUREMENT.md). For the X409JA itself: not done yet, [PREDICTION.md](PREDICTION.md).
 
 ---
 
@@ -141,11 +141,11 @@ Believe the times that come from the chip's timers more than the others, but non
 | Задержка от включения питания до «готово» | 2 мс (для I3 — 4 мс) | время после кнопки |
 | Какое питание какой сигнал поднимает | E4 → I1, E0 → I2 и I3 | порядок в модели. *Что прошивка ждёт эти ножки — факт из её кода; что ими управляет — нет* |
 | Ответы чипсета | 20 мс на кнопку, 30 мс между двумя его сигналами, 10 мс до снятия сброса | время |
-| Батарея | две банки, 50 %, просит 2560 мА и 8400 мВ, изготовитель `ASUSTeK0AA` | в регистры 14 и 15 уходит ровно то, что просит батарея; регистр 39 зависит от седьмого знака имени изготовителя |
+| Батарея | две банки, 50 %, просит 2560 мА и 8400 мВ, изготовитель `ASUSTeK0AA` | в регистры 14 и 15 уходит то, что просит батарея (прошивки X415EA и X515 отбрасывают младшие биты, на этих круглых числах это не видно); регистр 39 зависит от седьмого знака имени изготовителя |
 | Вход «мощность» | код `0x180`, 45 Вт | первое слово, 3F, и пятое, 3B |
-| Зарядник | простая память: возвращает, что записали | слово 37 в рабочем состоянии, см. `--status-bit` |
+| Зарядник | память, которая возвращает записанное, и один бит только для чтения, «блок есть» | слово 37 в рабочем состоянии. Бит [увидели на живой плате](MEASUREMENT.md#changes-ru); без него: `smbus --plain-charger` |
 | Вторая шина | никто не отвечает | заряд разрешён |
-| Время байта на шине | 90 мкс, примерно 100 кГц | промежутки между обменами |
+| Время байта на шине | 90 мкс, примерно 100 кГц. На X415EA такт шёл на 95 кГц | промежутки между обменами |
 | Период опроса клавиш | 5 мс | ничего заметного |
 
 ## Время
@@ -162,4 +162,4 @@ Believe the times that come from the chip's timers more than the others, but non
 2. **Против двух других реализаций:** `compare.py`, см. [REPRODUCE.md](REPRODUCE.md#ru).
 3. **Против других версий прошивки:** `versions`, их пять, см. [VERSIONS.md](VERSIONS.md#ru).
 4. **Против ноутбука:** `hardware-check`, пять клавиш.
-5. **Против логического анализатора:** ещё не сделано, [PREDICTION.md](PREDICTION.md#ru).
+5. **Против логического анализатора:** `measured`, двенадцать записей с настоящего X415EA, см. [MEASUREMENT.md](MEASUREMENT.md#ru). Для самого X409JA ещё не сделано, [PREDICTION.md](PREDICTION.md#ru).

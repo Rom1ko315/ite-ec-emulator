@@ -7,17 +7,19 @@
 
 **Runs the firmware of a laptop's embedded controller on an ordinary PC, to find out what the motherboard is waiting for when it does not start.**
 
-It is a small Python program: no installation, no dependencies, no cloud, nothing is sent anywhere. It works with one laptop so far, the ASUS X409JA. Three AI models each wrote such an emulator from scratch as an experiment; this repository holds the best one, cleaned up, plus the other two for comparison and the whole story.
+It is a small Python program: no installation, no dependencies, no cloud, nothing is sent anywhere. It was written for one laptop, the ASUS X409JA, and also runs the firmware of its siblings X415EA and X515EA. Three AI models each wrote such an emulator from scratch as an experiment; this repository holds the best one, cleaned up, plus the other two for comparison and the whole story.
 
 > ⬇️ **Download (zip, no install, needs Python 3.10+) → [latest release »](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 >
 > 📖 **Step by step → [docs/REPRODUCE.md](docs/REPRODUCE.md)** · **The project behind it → [docs/PROJECT.md](docs/PROJECT.md)**
 >
-> 🧪 **Tested on:** Windows 11, Python 3.14; all five versions of the ASUS X409JA controller firmware (BIOS 203–310 from asus.com)
+> 🧪 **Tested on:** Windows 11, Python 3.14; all five versions of the ASUS X409JA controller firmware (BIOS 203–310 from asus.com); four versions for the X415EA and X515EA
+>
+> 🔬 **Checked on a real board:** on 31 December 2026 a logic analyser recorded an ASUS X415EA. The first 15 exchanges with the charger agreed with the prediction byte for byte. Photos, screenshots and all the misses → [docs/MEASUREMENT.md](docs/MEASUREMENT.md)
 >
 > ⚠️ **Only part of the result was confirmed on a real laptop, and the firmware is not included** — see [limits](#limits-en) and [rights](#note-en).
 
-**On this page:** [start here](#intro-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
+**On this page:** [start here](#intro-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [**checked on a real board**](#measured-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [what comes next](#next-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
 
 ---
 
@@ -43,7 +45,7 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 
 **What a repairer gets.** The place to measure first. For example: "the EC has switched on these lines and is waiting for that signal, so measure there" instead of ten measurements in a row.
 
-**What it cannot do.** It does not see cracks, bad solder joints or liquid damage. It knows nothing about chips whose firmware we do not have. And the charging and power-up results have not yet been checked on the real board.
+**What it cannot do.** It does not see cracks, bad solder joints or liquid damage. It knows nothing about chips whose firmware we do not have. And only a part of its answers has been compared with [a real board](#measured-en).
 
 | Word | Meaning |
 |---|---|
@@ -129,8 +131,8 @@ How to read this line. **Stage code** is a number that the firmware itself write
 | What was asked | What the firmware did in the emulator | How sure |
 |---|---|---|
 | Does it start? | Reached its main loop after 247,340 instructions, no unknown instruction | three emulators |
-| Which code does each key send? | 95 positions send a code with the factory key table, 109 with the X515 table | three emulators; **five keys on a real laptop** |
-| What is sent to the charger? | Nine words at start, then a different set for every event: adapter in or out, battery found, charging, full | three emulators under the same conditions, for the main events |
+| Which code does each key send? | 95 positions send a code with the factory key table, 109 with the X515 table | three emulators; **five keys on a real X409JA, five more on an X415EA** |
+| What is sent to the charger? | Nine words at start, then a different set for every event: adapter in or out, battery found, charging, full | three emulators under the same conditions, for the main events; **on a real board only for the sibling X415EA, [see below](#measured-en)** |
 | What does the power button do? | Twelve pin changes in a fixed order | three emulators for the order; the times are not confirmed |
 | What if a "power is good" signal is missing? | Waits forever, no retry, and all talk with the charger and battery stops | waiting: three emulators, for two of the signals; silence on the bus: this emulator only |
 
@@ -147,7 +149,42 @@ One run per model: a difference of one or two points proves nothing. The task wo
 
 **A riddle solved: the silent "." key.** With the X515 keyboard, "." and "Num ." sent nothing when pressed, only when released. It is not a fault. The firmware holds back two places of the key grid until the computer tells it "I am ready", with the command `93 00`. After that both keys print. On the factory keyboard the same two places are F9 and the left arrow. See it with your own eyes: `python -m ec_emulator quiet-keys`. Who sends the command on a real laptop, the BIOS or Windows, we do not know.
 
-**Next step: a real measurement.** What a logic analyser should see on the real board was written down *before* connecting one: [docs/PREDICTION.md](docs/PREDICTION.md). It has not been checked yet.
+<a id="measured-en"></a>
+
+## Checked on a real board
+
+![A laptop with eight wires soldered to its board and a logic analyser](docs/measurement/wired.jpg)
+
+In the night of 31 December 2026 we soldered eight wires to the board of a working **ASUS X415EA** (controller marked **ITE IT5125E-128**, second line 2131-CXA) and recorded what the controller really says. What the emulator expected had been written down before.
+
+| | Predicted | On the board |
+|---|---|---|
+| Adapter plugged in, the first 15 exchanges with the charger | 15 | **15 of 15, byte for byte, in the same order** |
+| The setting that changes with the battery charge | from 41 %, about a second later (from the X409JA firmware) | **41 %, 0.96 s later, the same two words** |
+| Five keys with foreign firmware | `r l 5 8 3` | **`r l 5 8 3`** |
+| Power button, three times | sensor wakes up, one word to the charger | the same words, but we had written down the wrong order |
+| Adapter pulled out | three words | **two of them wrong the first time.** We had calculated for a laptop that is switched off. Corrected, the second time all three agreed |
+| Current and voltage for charging | exactly what the battery asks for | **not exactly:** this firmware drops the low bits |
+| A write into the battery at every power-on | nothing | **it is there, and the emulator does not do it.** Not explained yet |
+
+**What it means.** In the words to the charger we found no difference between the emulated firmware and the real one under the same conditions. The mistakes there were in the conditions we had given it, or in our notes. Those words and their order can be believed, pauses only sometimes.
+
+**Before and after.** The version written before anybody had seen a real signal, once given the answers of the real battery, repeats 10 of the 12 recordings, 11 with one option switched on. The difference was one read-only bit of the charger that we had modelled wrongly; now it is 12 of 12. The processor core did not need a single change. [What agreed, what differed, what was a mistake](docs/MEASUREMENT.md#before-after-en).
+
+**What it does not mean.** This was a sibling board with another firmware. The X409JA itself has not been measured.
+
+Repeat it without a laptop, with a BIOS file from asus.com:
+
+```
+python -m ec_emulator extract X515EAAS316.zip --out firmware/x515ea309.bin
+python -m ec_emulator measured
+```
+
+*(The command is newer than the release ZIP 1.0.0: take the code with the green button **Code → Download ZIP**.)*
+
+![The live board: a page built from the recordings, at the moment when the processor starts](docs/measurement/live-start.jpg)
+
+The whole evening, with the wiring, the trouble with a cheap analyser, a healthy start-up step by step, the fan held by a finger and every miss: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md)**.
 
 <a id="versions-en"></a>
 
@@ -256,7 +293,18 @@ So the owner raised the bar: let the strongest models imitate an embedded contro
 
 The power was enough: three models wrote three emulators. Then the owner thought of one more test, [other firmware versions](#versions-en). It passed too, and showed where our own scenarios were fragile.
 
-The main thing is still missing: a measurement on the live board. The whole day, hour by hour: [docs/PROJECT.md](docs/PROJECT.md#day-en).
+The main thing was missing: a measurement on a live board. It came sooner than expected, a few hours later, on another laptop that was at hand: [what came out](#measured-en). The whole day of 30 December, hour by hour: [docs/PROJECT.md](docs/PROJECT.md#day-en).
+
+<a id="next-en"></a>
+
+## What comes next
+
+**Coming soon: a simulator of a whole laptop.** This emulator has no face, it prints text. The next project gives it one: the ASUS X415EA on your screen, with the real controller firmware running inside. Press its power button, pull out the adapter, drain the battery, type on its keyboard, cut a line on the board, and watch what the firmware decides. It will know what was measured on the real board and will say honestly what is only a model. **It will have a repository of its own, and the link will appear here as soon as it is ready.**
+
+> 🎮 **And after that, naturally, Doom.**
+> Well, Snake first: written for the embedded controller itself and tried on real hardware. Half of the work is already done, after all. The keyboard has been connected to this chip since the factory. :)
+
+And the serious part of the list: record the X409JA itself, and see on a real board what happens when a signal is missing.
 
 <a id="words-en"></a>
 
@@ -298,10 +346,11 @@ What we tried here is a combination: a full run of one NDS32 EC firmware against
 
 ## Limits & compatibility
 
-- **Confirmed on real hardware:** the location of the key table, the order of rows and columns, and the translation into letters, on five keys. Nothing else.
-- **Not confirmed:** everything about the charger, the pins and the power button. Times in milliseconds are estimates.
+- **Confirmed on a real X409JA:** the location of the key table, the order of rows and columns, and the translation into letters, on five keys. Nothing else.
+- **Confirmed on a real X415EA with X515EAU firmware:** the words to the charger and their order in [ten situations](docs/MEASUREMENT.md#result-en), some of them predicted, some only repeated afterwards. One board, one evening.
+- **Not confirmed:** the charger words of the X409JA itself, most pauses, the pins one by one, and what happens when a signal is missing. Times in milliseconds are estimates.
 - **Pin meanings are guesses** from behaviour. The names in the output were not probed on the board.
-- **One laptop model.** All five firmware versions of the X409JA from asus.com are recognised. Other laptops need work: see [below](#dev-en).
+- **One family.** All five firmware versions of the X409JA from asus.com are recognised, and four of the X415EA and X515EA. For those four the laptop around the firmware is still the invented X409JA, except in `measured`. Other laptops need work: see [below](#dev-en).
 - Run only on Windows 11 with Python 3.14. For Python 3.10 only the syntax was checked; Linux and macOS were not tried.
 - Not modelled: sleep, fan, temperature sensors, the chip's own watchdog, a reset by holding the power button.
 - The NDS32 core was not compared with a reference emulator. The indirect evidence: two independent cores agree on every instruction of this code, and in the third one mistake was found, [in a place these runs never reach](independent-implementations/README.md).
@@ -326,6 +375,7 @@ python independent-implementations/compare.py     all three emulators under the 
 | `fetch`, `extract FILE` | get the firmware from ASUS (`--version 305` for another BIOS), or from your BIOS file or dump |
 | `check` | run everything and compare with the published results |
 | `versions` | the same on all five versions, as a table |
+| `measured` | repeat the recordings from the real X415EA and compare the words |
 | `boot` | from reset to the main loop |
 | `keys`, `hardware-check` | press keys, see the codes sent to the PC |
 | `quiet-keys` | the two keys that are silent until the PC reports that it is ready |
@@ -336,9 +386,10 @@ python independent-implementations/compare.py     all three emulators under the 
 
 | Folder | What is inside |
 |---|---|
-| `ec_emulator/` | the main emulator: `nds32.py` instructions, `cpu.py` core, `board.py` and `smbus.py` the chip, `laptop.py` the made-up world, `versions.py` known versions and the search for addresses, `x409ja.py` facts about this laptop |
+| `ec_emulator/` | the main emulator: `nds32.py` instructions, `cpu.py` core, `board.py` and `smbus.py` the chip, `laptop.py` the made-up world, `versions.py` known versions and the search for addresses, `x409ja.py` facts about this laptop, `measured.py` the recordings from the real board |
 | `independent-implementations/` | the works of Fable and Astra almost as submitted, the reports of all three, and the comparison |
 | `tests/` | the core is tested on tiny hand-made programs without any firmware |
+| `tools/` | the recorder for cheap logic analysers that sigrok cannot start |
 | `docs/` | the documents linked above |
 
 ### Improving it with an AI agent
@@ -365,17 +416,19 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 
 **Запускает прошивку мультиконтроллера ноутбука на обычном компьютере, чтобы узнать, чего ждёт материнская плата, когда ноутбук не включается.**
 
-Это небольшая программа на Python: без установки, без дополнительных пакетов, без облака, ничего никуда не отправляет. Пока работает с одним ноутбуком, ASUS X409JA. Три ИИ-модели в виде опыта написали по такому эмулятору с нуля. Здесь лучший из них, приведённый в порядок, два других для сравнения и вся история.
+Это небольшая программа на Python: без установки, без дополнительных пакетов, без облака, ничего никуда не отправляет. Написана для одного ноутбука, ASUS X409JA, но запускает и прошивки его родственников X415EA и X515EA. Три ИИ-модели в виде опыта написали по такому эмулятору с нуля. Здесь лучший из них, приведённый в порядок, два других для сравнения и вся история.
 
 > ⬇️ **Скачать (zip, без установки, нужен Python 3.10+) → [последний релиз »](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 >
 > 📖 **По шагам → [docs/REPRODUCE.md](docs/REPRODUCE.md#ru)** · **Проект, из которого это выросло → [docs/PROJECT.md](docs/PROJECT.md#ru)**
 >
-> 🧪 **Проверено на:** Windows 11, Python 3.14; все пять версий прошивки мультиконтроллера ASUS X409JA (BIOS 203–310 с сайта ASUS)
+> 🧪 **Проверено на:** Windows 11, Python 3.14; все пять версий прошивки мультиконтроллера ASUS X409JA (BIOS 203–310 с сайта ASUS); четыре версии для X415EA и X515EA
+>
+> 🔬 **Проверено на живой плате:** 31 декабря 2026 года логический анализатор записал ASUS X415EA. Первые 15 обращений к заряднику совпали с предсказанием байт в байт. Фотографии, скриншоты и все промахи → [docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)
 >
 > ⚠️ **На настоящем ноутбуке подтверждена только часть результата, а самой прошивки здесь нет** — см. [пределы](#limits-ru) и [права](#note-ru).
 
-**На этой странице:** [с чего начать](#intro-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
+**На этой странице:** [с чего начать](#intro-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [**проверено на живой плате**](#measured-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [что дальше](#next-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
 
 ---
 
@@ -401,7 +454,7 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 
 **Зачем это мастеру.** Сразу видно, где мерить в первую очередь. Например: «мультиконтроллер включил вот эти линии и ждёт вот этого сигнала, мерить здесь» вместо десяти замеров подряд.
 
-**Чего это не умеет.** Не видит трещин, непропая и следов залития. Ничего не знает о микросхемах, прошивки которых у нас нет. А результаты про зарядку и порядок включения на настоящей плате ещё не проверены.
+**Чего это не умеет.** Не видит трещин, непропая и следов залития. Ничего не знает о микросхемах, прошивки которых у нас нет. И с [живой платой](#measured-ru) сверена только часть ответов.
 
 | Слово | Что значит |
 |---|---|
@@ -489,8 +542,8 @@ python -m ec_emulator power-fail
 | Что спрашивали | Что прошивка сделала в эмуляторе | Насколько верить |
 |---|---|---|
 | Запускается ли? | Дошла до главного цикла за 247 340 команд, неизвестных команд нет | три эмулятора |
-| Какой код шлёт каждая клавиша? | С родной таблицей код шлют 95 мест, с таблицей X515 — 109 | три эмулятора; **пять клавиш на настоящем ноутбуке** |
-| Что уходит в зарядник? | Девять слов при старте, потом свой набор на каждое событие: блок вставлен или вынут, батарея найдена, заряд, полная | три эмулятора при одинаковых условиях, для главных событий |
+| Какой код шлёт каждая клавиша? | С родной таблицей код шлют 95 мест, с таблицей X515 — 109 | три эмулятора; **пять клавиш на настоящем X409JA и ещё пять на X415EA** |
+| Что уходит в зарядник? | Девять слов при старте, потом свой набор на каждое событие: блок вставлен или вынут, батарея найдена, заряд, полная | три эмулятора при одинаковых условиях, для главных событий; **на живой плате — только у родственного X415EA, [см. ниже](#measured-ru)** |
 | Что делает кнопка включения? | Двенадцать переключений ножек в одном порядке | порядок — три эмулятора; время не подтверждено |
 | А если сигнал «питание в порядке» не пришёл? | Ждёт вечно, без повторов, обмен с зарядником и батареей прекращается | ожидание — три эмулятора, для двух сигналов; тишина на шине — только этот |
 
@@ -507,7 +560,42 @@ python -m ec_emulator power-fail
 
 **Разгадано молчание клавиши «.».** С клавиатурой X515 «.» и «Num .» при нажатии не слали ничего, только при отпускании. Это не поломка. Прошивка придерживает два места на сетке клавиш, пока компьютер не сообщит ей «я готов» командой `93 00`. После этого обе клавиши печатают. На родной клавиатуре на этих местах F9 и стрелка влево. Можно увидеть самому: `python -m ec_emulator quiet-keys`. Кто шлёт эту команду на настоящем ноутбуке, BIOS или Windows, мы не знаем.
 
-**Следующий шаг — настоящий замер.** Что должен увидеть логический анализатор на живой плате, записано *до* его подключения: [docs/PREDICTION.md](docs/PREDICTION.md#ru). Пока не проверено.
+<a id="measured-ru"></a>
+
+## Проверено на живой плате
+
+![Ноутбук, к плате которого подпаяны восемь проводов, и логический анализатор](docs/measurement/wired.jpg)
+
+В ночь на 31 декабря 2026 года мы подпаяли восемь проводов к плате исправного **ASUS X415EA** (мультиконтроллер с маркировкой **ITE IT5125E-128**, вторая строка 2131-CXA) и записали, что он говорит на самом деле. Чего ждёт эмулятор, было записано заранее.
+
+| | Предсказано | На плате |
+|---|---|---|
+| Включили блок, первые 15 обращений к заряднику | 15 | **15 из 15, байт в байт, в том же порядке** |
+| Настройка, которая зависит от заряда батареи | от 41 %, примерно через секунду (по прошивке X409JA) | **41 %, через 0,96 с, те же два слова** |
+| Пять клавиш с чужой прошивкой | `r l 5 8 3` | **`r l 5 8 3`** |
+| Кнопка включения, три раза | просыпается датчик, заряднику одно слово | слова те же, но порядок мы записали неверно |
+| Вынули блок | три слова | **два из них в первый раз неверные.** Считали для выключенного ноутбука. Исправили, и во второй раз совпали все три |
+| Ток и напряжение заряда | ровно то, что просит батарея | **не ровно:** эта прошивка отбрасывает младшие биты |
+| Запись в батарею при каждом включении | ничего | **она есть, а эмулятор её не делает.** Пока не объяснено |
+
+**Что это значит.** В словах заряднику при одинаковых условиях разницы между прошивкой в эмуляторе и настоящей мы не нашли. Ошибки там были в условиях, которые ей дали мы, или в наших записях. Этим словам и их порядку верить можно, паузам — не всегда.
+
+**До железа и после.** Версия, написанная до первого настоящего сигнала, если дать ей ответы настоящей батареи, повторяет 10 записей из 12, а с одним ключом 11. Разница — в одном бите зарядника, который мы изобразили неверно; теперь 12 из 12. В ядре процессора менять не пришлось ничего. [Что сошлось, что отличалось и что было ошибкой](docs/MEASUREMENT.md#before-after-ru).
+
+**Чего это не значит.** Это родственная плата с другой прошивкой. Сам X409JA не снимали.
+
+Повторить можно без ноутбука, с файлом BIOS с сайта ASUS:
+
+```
+python -m ec_emulator extract X515EAAS316.zip --out firmware/x515ea309.bin
+python -m ec_emulator measured
+```
+
+*(Команда новее, чем ZIP релиза 1.0.0: возьмите код зелёной кнопкой **Code → Download ZIP**.)*
+
+![«Живая плата»: страница, собранная по записям, в момент, когда стартует процессор](docs/measurement/live-start.jpg)
+
+Весь вечер целиком, с проводами, проблемами дешёвого анализатора, исправным запуском по шагам, вентилятором под пальцем и каждым промахом: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)**.
 
 <a id="versions-ru"></a>
 
@@ -616,7 +704,18 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 
 Мощности хватило: три модели написали три эмулятора. Потом владелец придумал ещё одну проверку, [другие версии прошивки](#versions-ru). Она тоже прошла и показала, где хрупкими были наши собственные сценарии.
 
-Не хватает пока главного: замера на живой плате. Весь тот день по часам: [docs/PROJECT.md](docs/PROJECT.md#day-ru).
+Не хватало главного: замера на живой плате. Он случился раньше, чем мы думали, через несколько часов, на другом ноутбуке, который оказался под рукой: [что вышло](#measured-ru). Весь день 30 декабря по часам: [docs/PROJECT.md](docs/PROJECT.md#day-ru).
+
+<a id="next-ru"></a>
+
+## Что дальше
+
+**Скоро: симулятор целого ноутбука.** У этого эмулятора нет лица, он печатает текст. Следующий проект его даст: ASUS X415EA у вас на экране, а внутри работает настоящая прошивка мультиконтроллера. Можно нажать кнопку включения, выдернуть блок, посадить батарею, понажимать клавиши, перерезать линию на плате и смотреть, что решит прошивка. Он будет опираться на то, что снято с живой платы, и честно говорить, где только модель. **У него будет свой репозиторий, ссылка появится здесь, как только он будет готов.**
+
+> 🎮 **А потом, конечно же, Doom.**
+> Ладно, сначала змейка: написать её прямо для мультиконтроллера и проверить на настоящем железе. Полдела ведь уже сделано: клавиатуру к нему подключили ещё на заводе :)
+
+А из серьёзного: снять шину самого X409JA и посмотреть на живой плате, что будет, если сигнал пропал.
 
 <a id="words-ru"></a>
 
@@ -658,10 +757,11 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 
 ## Пределы и совместимость
 
-- **Подтверждено на железе:** место таблицы клавиш, порядок строк и столбцов и перевод в буквы, на пяти клавишах. Больше ничего.
-- **Не подтверждено:** всё про зарядник, ножки и кнопку включения. Время в миллисекундах — оценка.
+- **Подтверждено на настоящем X409JA:** место таблицы клавиш, порядок строк и столбцов и перевод в буквы, на пяти клавишах. Больше ничего.
+- **Подтверждено на настоящем X415EA с прошивкой X515EAU:** слова заряднику и их порядок в [десяти случаях](docs/MEASUREMENT.md#result-ru); часть из них предсказана, часть только повторена потом. Одна плата, один вечер.
+- **Не подтверждено:** слова заряднику у самого X409JA, большинство пауз, ножки по отдельности и то, что будет, если сигнал пропал. Время в миллисекундах — оценка.
 - **Назначение ножек — догадки** по поведению. На плате их никто не проверял.
-- **Одна модель ноутбука.** Узнаются все пять версий прошивки X409JA с сайта ASUS. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
+- **Одно семейство.** Узнаются все пять версий прошивки X409JA с сайта ASUS и четыре — X415EA и X515EA. Для этих четырёх ноутбук вокруг прошивки всё ещё придуманный X409JA, кроме команды `measured`. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
 - Запускали только в Windows 11 с Python 3.14. Для Python 3.10 проверен лишь синтаксис; Linux и macOS не пробовали.
 - Не изображены: сон, вентилятор, датчики температуры, собственный сторож микросхемы, сброс долгим удержанием кнопки.
 - Ядро NDS32 с эталонным эмулятором не сравнивалось. Косвенное подтверждение: два независимых ядра согласны на каждой команде этого кода, а в третьем нашлась одна ошибка, [в месте, до которого прогоны не доходят](independent-implementations/README.md#ru).
@@ -686,6 +786,7 @@ python independent-implementations/compare.py     все три эмулятор
 | `fetch`, `extract ФАЙЛ` | взять прошивку у ASUS (`--version 305` — другой BIOS) либо из вашего файла BIOS или дампа |
 | `check` | прогнать всё и сравнить с опубликованным |
 | `versions` | то же на всех пяти версиях, таблицей |
+| `measured` | повторить записи с настоящего X415EA и сверить слова |
 | `boot` | от сброса до главного цикла |
 | `keys`, `hardware-check` | нажать клавиши и посмотреть коды, которые уходят компьютеру |
 | `quiet-keys` | две клавиши, которые молчат, пока компьютер не сообщит, что готов |
@@ -696,9 +797,10 @@ python independent-implementations/compare.py     все три эмулятор
 
 | Папка | Что внутри |
 |---|---|
-| `ec_emulator/` | основной эмулятор: `nds32.py` — команды, `cpu.py` — ядро, `board.py` и `smbus.py` — микросхема, `laptop.py` — придуманный мир вокруг, `versions.py` — известные версии и поиск адресов, `x409ja.py` — сведения об этом ноутбуке |
+| `ec_emulator/` | основной эмулятор: `nds32.py` — команды, `cpu.py` — ядро, `board.py` и `smbus.py` — микросхема, `laptop.py` — придуманный мир вокруг, `versions.py` — известные версии и поиск адресов, `x409ja.py` — сведения об этом ноутбуке, `measured.py` — записи с живой платы |
 | `independent-implementations/` | работы Fable и Astra почти как были сданы, отчёты всех трёх и сравнение |
 | `tests/` | ядро проверяется на крошечных самодельных программах, прошивка для этого не нужна |
+| `tools/` | программа записи для дешёвых анализаторов, которые sigrok не может запустить |
 | `docs/` | документы по ссылкам выше |
 
 ### Как доработать под себя с помощью ИИ-агента

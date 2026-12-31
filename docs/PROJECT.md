@@ -354,7 +354,7 @@ That is what [REPRODUCE.md](REPRODUCE.md) is for.
 
 ## 10. What comes next
 
-1. **A real measurement.** Connect a logic analyser to the board and compare it with [what was predicted beforehand](PREDICTION.md). Until then the charger and power button results are a prediction.
+1. **A real measurement. Done on 31 December, on a sibling board:** [MEASUREMENT.md](MEASUREMENT.md). The charger words of the X409JA itself are still [a prediction](PREDICTION.md).
 2. **If it agrees, use it at the bench:** standby power is there, the laptop does not start, so run the firmware of that board and see which signal it waits for.
 3. **Try the calculator on a new repair,** where nobody knows the answer.
 4. **Let real boards judge the cards.** Twenty-nine cards need readings more than they need new cards.
@@ -717,7 +717,7 @@ That is what [REPRODUCE.md](REPRODUCE.md) is for.
 
 ## 10. Что дальше
 
-1. **Настоящий замер.** Подключить к плате логический анализатор и сравнить с тем, [что предсказано заранее](PREDICTION.md#ru). До этого всё о заряднике и кнопке включения — только предсказание.
+1. **Настоящий замер. Сделан 31 декабря, на родственной плате:** [MEASUREMENT.md](MEASUREMENT.md#ru). Слова заряднику у самого X409JA — по-прежнему [предсказание](PREDICTION.md#ru).
 2. **Если сойдётся — в работу:** дежурное питание есть, ноутбук не стартует, значит, запустить прошивку этой платы и посмотреть, какого сигнала она ждёт.
 3. **Проверить расчёт на новом ремонте,** где ответа не знает никто.
 4. **Пусть карточки рассудят живые платы.** Двадцати девяти карточкам замеры нужнее, чем новые карточки.

@@ -5,7 +5,7 @@ Skipped when it is not there. Get it with:  python -m ec_emulator fetch
 import os
 import unittest
 
-from ec_emulator import cli, firmware, scenarios, versions, x409ja
+from ec_emulator import cli, firmware, measured, scenarios, versions, x409ja
 
 FOLDER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'firmware')
 
@@ -53,8 +53,8 @@ class Factory(unittest.TestCase):
         self.assertEqual([t.command for t in blocks], [0x20, 0x22, 0x21])
 
     def test_status_bit_changes_one_word(self):
-        self.assertIn((0x37, 0x9614), scenarios.bus_running(FACTORY)[0].charger_writes)
-        self.assertIn((0x37, 0x9E14), scenarios.bus_running(FACTORY, status_bit=True)[0].charger_writes)
+        self.assertIn((0x37, 0x9E14), scenarios.bus_running(FACTORY)[0].charger_writes)
+        self.assertIn((0x37, 0x9614), scenarios.bus_running(FACTORY, status_bit=False)[0].charger_writes)
 
     def test_power_button_order(self):
         laptop, pressed_at = scenarios.power_button(FACTORY)
@@ -87,6 +87,34 @@ class EveryVersion(unittest.TestCase):
             if images[build.ec]:
                 with self.subTest(build.ec):
                     self.assertEqual(versions.search(images[build.ec]), build.addresses)
+
+
+class RealBoard(unittest.TestCase):
+    """The recording of 31 December 2026, repeated with every firmware of that family that is at hand."""
+
+    def repeat(self, ec):
+        sibling = next(s for s in versions.SIBLINGS if s.ec == ec)
+        image = find_image(sibling.sha256)
+        if image is None:
+            self.skipTest(f'no {ec} firmware, see docs/MEASUREMENT.md')
+        boot = scenarios.boot(image)
+        self.assertEqual((boot['executed_before'], boot['stray']), (sibling.boot_instructions, {}))
+        results = list(measured.replay(image))
+        self.assertEqual({r.name for r in results}, set(measured.RECORDS))
+        self.assertEqual([r.name for r in results if not r.ok], ['keys'] if sibling.board == 'X415EA' else [])
+        self.assertTrue(all(r.ok or r.expected_difference for r in results))
+
+    def test_x515eau_204(self):
+        self.repeat('X515EAU.204')
+
+    def test_x515ea_309(self):
+        self.repeat('X515EA.309')
+
+    def test_x515ea_307(self):
+        self.repeat('X515EA.307')
+
+    def test_x415ea_307(self):
+        self.repeat('X415EA.307')
 
 
 @unittest.skipUnless(WITH_X515_KEYS, 'image with the X515 table not found: python -m ec_emulator swap-keys')

@@ -16,20 +16,22 @@ RATING_45W = 0x180          # raw ADC code on the "adapter rating" input
 
 
 class Charger(Device):
-    """Charger as plain memory: returns what was written.
+    """Charger as memory: returns what was written, with one read-only bit on top.
 
-    ``status_bit=True`` adds the one read-only bit the firmware reads back: bit 11
-    of register 0x37, "adapter present" (BQ24780S data sheet).
+    That is bit 11 of register 0x37, "adapter present" (BQ24780S data sheet). The recording of 31 December 2026
+    shows it: the firmware writes back 9E14 with the adapter and 9610 without it (docs/MEASUREMENT.md).
+    ``status_bit=False`` switches the bit off, as in version 1.0.0 of this program.
     """
 
-    def __init__(self, status_bit=False):
+    def __init__(self, status_bit=True, adapter=True):
         super().__init__({0xFE: 0x40, 0xFF: 0x30})
         self.status_bit = status_bit
+        self.adapter = adapter
 
     def value(self, command):
         data = super().value(command)
         if self.status_bit and command == 0x37:
-            data = [data[0], data[1] | 0x08]
+            data = [data[0], data[1] & ~0x08 | (0x08 if self.adapter else 0)]
         return data
 
 
@@ -47,7 +49,7 @@ class Laptop(Board):
     """``missing``: power-good inputs that never arrive, e.g. {'I2'}. ``rating=None``: leave the analogue inputs at zero."""
 
     def __init__(self, firmware, adapter=True, battery=None, rating=RATING_45W, missing=(),
-                 speed=4_000_000, status_bit=False, chipset_silent=False):
+                 speed=4_000_000, status_bit=True, chipset_silent=False):
         super().__init__(firmware, speed)
         self.firmware = bytes(firmware)
         self.addresses = versions.recognise(self.firmware).addresses
@@ -56,13 +58,15 @@ class Laptop(Board):
         self.waits = []                         # (time, pin number, level, stage code)
         wait_for_pin = self.addresses.found['wait_for_pin']
         if wait_for_pin is not None:            # only a note for debugging, so it may be unknown
-            self.pc_hooks[wait_for_pin] = lambda: self.waits.append((self.time, *self.R[:3]))
+            # In the X415EA and X515 builds the third argument is a function and the stage code is the fourth
+            stage = 3 if versions.recognise(self.firmware).sibling else 2
+            self.pc_hooks[wait_for_pin] = lambda: self.waits.append((self.time, self.R[0], self.R[1], self.R[stage]))
         self._s3 = self._s4 = 0
         self.set_input('B0', 0 if adapter else 1)
         for name, level in (('B1', 1), ('B3', 1), ('I0', 1), ('I1', 0), ('I2', 0), ('I3', 0),
                             ('I4', 0 if 'I4' in self.missing else 1)):
             self.set_input(name, level)
-        self.charger = Charger(status_bit)
+        self.charger = Charger(status_bit, adapter)
         self.smbus.devices[CHARGER] = self.charger
         self.write_hooks[ESPI_SUS_ACK] = self._suspend_acknowledge
         if rating is not None:
@@ -85,6 +89,7 @@ class Laptop(Board):
         self.change_input('C6', 1)
 
     def plug_adapter(self, present):
+        self.charger.adapter = present
         self.change_input('B0', 0 if present else 1, INT_ADAPTER)
 
     def press_power(self, seconds=0.2):

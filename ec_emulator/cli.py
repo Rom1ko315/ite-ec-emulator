@@ -5,7 +5,7 @@ import sys
 import time
 import zipfile
 
-from . import __version__, firmware, keyboard_swap, nds32, scenarios, versions, x409ja
+from . import __version__, firmware, keyboard_swap, measured, nds32, scenarios, versions, x409ja
 from .firmware import FirmwareError
 from .cpu import EmulatorStop
 
@@ -161,19 +161,64 @@ def cmd_smbus(args):
         print('Words written to the charger (7-bit address 0x09), register=word:')
         print('  ' + ', '.join(f'{r:02X} {n}' for r, n in REGISTERS.items()))
     print('LAPTOP OFF, adapter and battery connected')
-    print_phases(scenarios.bus_standby(image, status_bit=args.status_bit), args.raw)
+    print_phases(scenarios.bus_standby(image, status_bit=not args.plain_charger), args.raw)
     print('LAPTOP OFF, no battery')
-    print_phases(scenarios.bus_standby(image, status_bit=args.status_bit, with_battery=False), args.raw)
+    print_phases(scenarios.bus_standby(image, status_bit=not args.plain_charger, with_battery=False), args.raw)
     print('BATTERY PRESENT BUT SILENT')
     print_phases(scenarios.bus_silent_battery(image), args.raw)
     print('LAPTOP ON')
-    print_phases(scenarios.bus_running(image, status_bit=args.status_bit), args.raw)
+    print_phases(scenarios.bus_running(image, status_bit=not args.plain_charger), args.raw)
     if not args.raw:
         print('FIRST WORD BY POWER RATING OF THE BOARD (analogue input)')
         for code, watts, pairs in scenarios.power_ratings(image):
             print(f'  ADC {code:03X}  {watts:3} W   {words(pairs[:1])}   {words(pairs[4:5])}')
-    if not args.status_bit:
-        print('Note: on the real chip expect 37=9E14, not 9614. Add --status-bit to see why (docs/PREDICTION.md).')
+    if args.plain_charger:
+        print('Note: with --plain-charger the word 37=9614 appears. A real board sent 9E14 (docs/MEASUREMENT.md).')
+
+
+def measured_image(path):
+    """The image to compare: the one asked for, or the best one in the folder "firmware"."""
+    if path:
+        return firmware.load(path)
+    stored = firmware.stored()
+    for sibling in sorted(versions.SIBLINGS, key=lambda s: s.ec != measured.RECORDED_WITH):
+        if sibling.sha256 in stored:
+            return firmware.load(stored[sibling.sha256])
+    raise FirmwareError(
+        'This needs the firmware of the X415EA or the X515EA, not of the X409JA. The easiest public file is the BIOS 316 for the\n'
+        'X515EA from asus.com (X515EAAS316.zip, 8.4 MB). Download it in a browser, then:\n'
+        '  python -m ec_emulator extract X515EAAS316.zip --out firmware/x515ea309.bin\n'
+        '  python -m ec_emulator measured')
+
+
+def cmd_measured(args):
+    started = time.time()
+    image = measured_image(args.firmware)
+    sibling = versions.recognise(image).sibling
+    print(f'Firmware: {firmware.title(image)}')
+    print(f'Recorded on a real ASUS X415EA on 31 December 2026, with EC {measured.RECORDED_WITH} in it. See docs/MEASUREMENT.md.')
+    if sibling is None:
+        print('WARNING: this firmware was never in that board, so differences are to be expected.')
+    print('W = the controller wrote to the charger, R = it read, S = temperature sensor. Register=word.\n')
+    good = expected = total = 0
+    for result in measured.replay(image):
+        record = measured.RECORDS[result.name]
+        total += 1
+        good += result.ok
+        expected += result.expected_difference
+        print(f'[{"OK" if result.ok else "EXPECTED" if result.expected_difference else "DIFFERENT"}] {record.title}  ({record.honesty})')
+        print(f'     board     {record.words}')
+        if not result.ok:
+            print(f'     emulator  {result.got}')
+        if result.expected_difference:
+            print('     With its own firmware this board must print what is on the keys. The board had a foreign one that day.')
+        for what, board, emulator in result.times:
+            print(f'     time {what}: board {board:.2f} s, emulator {emulator:.2f} s')
+    print(f'RESULT: {good} of {total} recordings repeated' + (f', {expected} expected difference' if expected else '')
+          + f' ({time.time() - started:.0f} s)')
+    print(f'NOT repeated: {measured.NOT_REPEATED}')
+    print('Only words and their order are compared. The laptop around the firmware is invented, so are most of the pauses.')
+    return 0 if good + expected == total else 1
 
 
 def print_events(laptop, since, kinds=('input', 'output', 'chipset', 'never arrives')):
@@ -214,7 +259,10 @@ def button_order(laptop, pressed_at):
 
 def checks(image, everything=False):
     """Run the experiments. Yields (name, agrees with the published result, details, short form for a table)."""
-    build, _, keyboard = versions.recognise(image)
+    build, _, keyboard, sibling = versions.recognise(image)
+    if sibling:
+        raise FirmwareError(f'"check" compares with the X409JA, and this is EC {sibling.ec}. For this one run:\n'
+                            '  python -m ec_emulator measured --firmware FILE')
     if build is None:
         raise FirmwareError('There are no published results for this firmware, so there is nothing to compare with.\n'
                             'The other commands (boot, keys, smbus, power) show what it does.')
@@ -328,7 +376,7 @@ def cmd_disasm(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='python -m ec_emulator',
-                                     description='Runs the embedded controller firmware of an ASUS X409JA laptop.')
+                                     description='Runs the embedded controller firmware of an ASUS X409JA laptop and its siblings X415EA and X515EA.')
     parser.add_argument('--version', action='version', version=__version__)
     commands = parser.add_subparsers(dest='command', required=True, metavar='COMMAND')
 
@@ -346,6 +394,7 @@ def main(argv=None):
     c.add_argument('file')
     c.add_argument('--out', default=firmware.DEFAULT_PATH)
     add('check', cmd_check, 'run everything and compare with the published results')
+    add('measured', cmd_measured, 'repeat what was recorded on a real X415EA with a logic analyser and compare')
     c = add('versions', cmd_versions, 'run the same test on all five known versions and print a table', False)
     c.add_argument('--fetch', action='store_true', help='first download the missing versions from ASUS (5 MB each)')
     add('boot', cmd_boot, 'run from reset to the main loop')
@@ -355,7 +404,8 @@ def main(argv=None):
     add('quiet-keys', cmd_quiet_keys, 'the two keys that stay silent until the PC reports that it is ready')
     c = add('smbus', cmd_smbus, 'what is sent to the charger, event by event')
     c.add_argument('--raw', action='store_true', help='every transfer, as a logic analyser shows it')
-    c.add_argument('--status-bit', action='store_true', help='charger with its read-only "adapter present" bit')
+    c.add_argument('--plain-charger', action='store_true', help='charger without its read-only "adapter present" bit, as in 1.0.0')
+    c.add_argument('--status-bit', action='store_true', help=argparse.SUPPRESS)     # 1.0.0: now always on
     add('power', cmd_power, 'press the power button and list the pins')
     c = add('power-fail', cmd_power_fail, 'press the power button while one signal never arrives')
     c.add_argument('--missing', choices=('I1', 'I2', 'I3', 'I4', 'chipset'), default='I2')

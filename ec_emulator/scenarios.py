@@ -139,7 +139,7 @@ class _Recorder:
         self._seen = len(self.laptop.smbus.log)
 
 
-def bus_standby(firmware, rating=0x180, status_bit=False, with_battery=True, maker=b'ASUSTeK0AA'):
+def bus_standby(firmware, rating=0x180, status_bit=True, with_battery=True, maker=b'ASUSTeK0AA'):
     """Laptop off, adapter connected: start, charging, full, adapter out and in, battery out."""
     battery = make_battery(maker=maker) if with_battery else None
     laptop = Laptop(firmware, battery=battery, rating=rating, status_bit=status_bit)
@@ -165,7 +165,7 @@ def bus_standby(firmware, rating=0x180, status_bit=False, with_battery=True, mak
     return record.phases
 
 
-def bus_running(firmware, rating=0x180, status_bit=False):
+def bus_running(firmware, rating=0x180, status_bit=True):
     """The same bus after the power button."""
     battery = make_battery()
     laptop = Laptop(firmware, battery=battery, rating=rating, status_bit=status_bit)

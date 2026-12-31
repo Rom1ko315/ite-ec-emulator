@@ -149,15 +149,15 @@ The value was in what broke. Our scenarios had fixed addresses inside. One of th
 
 | Confirmed by | What |
 |---|---|
-| **Hardware** | the key table, the order of its index and the translation of codes: five keys |
+| **Hardware** | the key table, the order of its index and the translation of codes: five keys. *Added on 31 December:* on the sibling board X415EA, with its own firmware, the words to the charger as well: [MEASUREMENT.md](MEASUREMENT.md) |
 | **Three emulators** | the NDS32 core and the main loop; codes of all 128 key positions; the nine words at start; the words when adapter and battery appear, at the start of charging and when the adapter is unplugged; the order of the pins after the button; the endless wait for I2 and I3. All of this on five versions of the firmware; the two keys that wait for `93 00` |
 | **Two emulators** | adapter unplugged without a battery; a second pulse on B5 when the button is held |
 | **One emulator (Opus)** | battery helping the adapter; giving up on a silent battery after about 32 s; full battery; normal shutdown; what happens when I4 disappears |
 | **Guess** | all times in milliseconds; names of the pins on this board; the speed of the bus |
 
-Three emulators that agree are not three independent proofs. All models read the same reference sources and may share a mistake. That is why the check with the laptop matters, and why the next step is a measurement: [PREDICTION.md](PREDICTION.md).
+Three emulators that agree are not three independent proofs. All models read the same reference sources and may share a mistake. That is why the check with the laptop matters, and why the next step was a measurement: [MEASUREMENT.md](MEASUREMENT.md).
 
-**Not done:** nothing except the five keys was compared with the live board. The core was not compared with a reference emulator. Sleep, the fan and holding the power button for eight seconds were not studied.
+**Not done:** nothing except the five keys was compared with a live X409JA. The core was not compared with a reference emulator. Sleep, the fan and holding the power button for eight seconds were not studied.
 
 ## 6. What it could be good for
 
@@ -316,15 +316,15 @@ Astra аккуратнее всех в словах: миллисекунды н
 
 | Чем подтверждено | Что |
 |---|---|
-| **Железом** | таблица клавиш, порядок номера клетки и перевод кодов: пять клавиш |
+| **Железом** | таблица клавиш, порядок номера клетки и перевод кодов: пять клавиш. *Добавлено 31 декабря:* на родственной плате X415EA, с её прошивкой, ещё и слова заряднику: [MEASUREMENT.md](MEASUREMENT.md#ru) |
 | **Тремя эмуляторами** | ядро NDS32 и главный цикл; коды всех 128 мест матрицы; девять слов старта; слова при появлении блока и батареи, при начале заряда и при выемке блока; порядок ножек после кнопки; вечное ожидание I2 и I3. Всё это на пяти версиях прошивки; две клавиши, которые ждут `93 00` |
 | **Двумя** | блок вынут без батареи; второй импульс B5, если держать кнопку |
 | **Одним, Opus** | помощь батареи блоку; отказ от молчащей батареи примерно через 32 с; полная батарея; штатное выключение; что будет, если пропадёт I4 |
 | **Догадка** | все времена в миллисекундах; названия ножек на этой плате; скорость шины |
 
-Три согласных эмулятора — это не три независимых доказательства. Модели читали одни и те же справочники и могли ошибиться одинаково. Поэтому так важна сверка с ноутбуком, и поэтому следующий шаг — замер: [PREDICTION.md](PREDICTION.md#ru).
+Три согласных эмулятора — это не три независимых доказательства. Модели читали одни и те же справочники и могли ошибиться одинаково. Поэтому так важна сверка с ноутбуком, и поэтому следующим шагом стал замер: [MEASUREMENT.md](MEASUREMENT.md#ru).
 
-**Не сделано:** с живой платой не сверено ничего, кроме пяти клавиш. Ядро не сличали с эталонным эмулятором. Сон, вентилятор и удержание кнопки восемь секунд не изучали.
+**Не сделано:** с живым X409JA не сверено ничего, кроме пяти клавиш. Ядро не сличали с эталонным эмулятором. Сон, вентилятор и удержание кнопки восемь секунд не изучали.
 
 ## 6. Для чего это может пригодиться
 

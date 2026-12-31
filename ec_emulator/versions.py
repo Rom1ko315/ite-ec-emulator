@@ -78,6 +78,36 @@ BUILDS = (
            0x10C9C, 0x167DC, 0x13750, 0x15C40, 247359, J6_LATE_LED),
 )
 FACTORY = BUILDS[0]
+
+
+# --- sibling boards ------------------------------------------------------------------------
+# Same controller family, other laptops. The addresses were found by comparing the code with the X409JA and
+# reading it. The last one stood in the X415EA whose bus was recorded on 31 December 2026 (docs/MEASUREMENT.md).
+
+class Sibling(NamedTuple):
+    board: str              # the laptop this firmware was written for
+    ec: str                 # as in the version text inside the image
+    sha256: str
+    addresses: Addresses
+    boot_instructions: int
+
+
+def _sibling(board, ec, sha256, main_loop, wait_for_pin, key_table, adc_channels, adc_masks, instructions):
+    return Sibling(board, ec, sha256, Addresses(
+        main_loop=main_loop, wait_for_pin=wait_for_pin, key_table=key_table, adc_channels=adc_channels, adc_masks=adc_masks,
+        power_state=0x80410, stage_code=0x80419, adapter_watts=0x8056E), instructions)
+
+
+SIBLINGS = (
+    _sibling('X415EA', 'X415EA.307', '27d0a8692e2845876183075730343ef613b65a39b57a27a9fed41cb57dcee866',
+             0x3036, 0x138E6, 0x17DE8, 0x14928, 0x17204, 248101),
+    _sibling('X515EA', 'X515EA.307', 'c3bf5c905614931a9fdb0dd091d4279727ed3a6412a47866de769923ef53893c',
+             0x3036, 0x138E6, 0x16348, 0x14928, 0x172D4, 248101),
+    _sibling('X515EA', 'X515EA.309', '008fd2c8a1397dd9ea62e7f511dd402ab535475d790a13d4a398cdd326ca20c4',
+             0x3036, 0x13A2C, 0x164A0, 0x14A70, 0x1742C, 248137),
+    _sibling('X515EAU', 'X515EAU.204', '5018a6dc401fe6c50aab1af7e316746f4eb225ca09a13acdd29c50c51f6cf519',
+             0x1836, 0x1227E, 0x14D9C, 0x13368, 0x15D28, 248290),
+)
 # The factory 30A image with the key table of the X515: what the repaired laptop runs
 X515_KEYS_SHA256 = '214dffa8a69967f6d11659ae5247e8c231eb4b31161a694003e22545457e2352'
 
@@ -194,6 +224,14 @@ class Version(NamedTuple):
     build: Optional[Build]          # None = not one of the known images
     addresses: Addresses
     keyboard: Optional[str]         # whose key table is inside
+    sibling: Optional[Sibling] = None
+
+
+def _keyboard(image, addresses):
+    start = addresses.found['key_table']
+    if start is None:
+        return None
+    return KEYBOARDS.get(hashlib.sha256(image[start:start + KEY_TABLE_SIZE]).hexdigest())
 
 
 @functools.lru_cache(maxsize=16)
@@ -204,7 +242,8 @@ def recognise(image):
     for build in BUILDS:
         if digest == build.sha256:
             return Version(build, build.addresses, 'X409JA')
+    for sibling in SIBLINGS:
+        if digest == sibling.sha256:
+            return Version(None, sibling.addresses, _keyboard(image, sibling.addresses), sibling)
     addresses = search(image)
-    start = addresses.found['key_table']
-    table = hashlib.sha256(image[start:start + KEY_TABLE_SIZE]).hexdigest() if start is not None else None
-    return Version(None, addresses, KEYBOARDS.get(table))
+    return Version(None, addresses, _keyboard(image, addresses))

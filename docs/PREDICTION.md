@@ -118,9 +118,25 @@ Another *order* in A would mean that the emulators are wrong: all three agree on
 - **The wait is endless.** If a signal does not come, there is no second try, and pressing the button again changes nothing.
 - All of this is about the X409JA with EC 30A. Other boards will have other words.
 
+<a id="result-en"></a>
+
 ## Result of the measurement
 
-Not measured yet.
+**The X409JA itself has not been measured yet.** The tables above stay as they were written.
+
+On 31 December 2026 a sibling board was recorded instead, an ASUS X415EA with the firmware X515EAU.204: [MEASUREMENT.md](MEASUREMENT.md). For that firmware there was a prediction of its own. How the tables on this page look next to that recording:
+
+| Section | On the X415EA |
+|---|---|
+| A, nine writes, 45 W row | the same bytes |
+| B, six exchanges | the same bytes, after 0.63 s |
+| C, silent battery `14=0100 15=20D0`, then `12=0108` | the same |
+| C, "exactly the two bytes the battery returned" | **not so there:** `0E3D` became `0E00`, `2198` became `2190`. The firmware of the X409JA does not round in the emulator, so for it the line may still hold |
+| C, `16 02 E4 00` | not sent when the battery is connected, because it already held this value. Sent later instead, about 0.3 s after the processor starts, at every power-on. Not explained |
+| D, one word after the button | the same |
+| D, from 41 %, about a second later, `12 37 14 9E` and `12 3C 4E 32` | **the same, at 41 %, after 0.96 s.** The bit that this page expected from the real chip is there |
+
+It makes the prediction for the X409JA more likely. It does not confirm it.
 
 Source for registers and pins: [Texas Instruments, BQ24780S, SLUSC27C](https://www.ti.com/lit/gpn/bq24780s), read on 30 December 2026.
 
@@ -248,9 +264,25 @@ Source for registers and pins: [Texas Instruments, BQ24780S, SLUSC27C](https://w
 - **Ожидание бесконечное.** Сигнал не пришёл — второй попытки не будет, повторное нажатие кнопки ничего не меняет.
 - Всё это про X409JA с EC 30A. У других плат слова будут свои.
 
+<a id="result-ru"></a>
+
 ## Результат съёмки
 
-Ещё не снимали.
+**Сам X409JA ещё не снимали.** Таблицы выше остаются такими, как были записаны.
+
+31 декабря 2026 года вместо него сняли родственную плату, ASUS X415EA с прошивкой X515EAU.204: [MEASUREMENT.md](MEASUREMENT.md#ru). Для той прошивки было своё предсказание. Как таблицы этой страницы выглядят рядом с той записью:
+
+| Раздел | На X415EA |
+|---|---|
+| А, девять записей, строка 45 Вт | те же байты |
+| Б, шесть обращений | те же байты, через 0,63 с |
+| В, молчащая батарея: `14=0100 15=20D0`, потом `12=0108` | то же |
+| В, «ровно те два байта, что батарея ответила» | **там не так:** `0E3D` стало `0E00`, `2198` стало `2190`. Прошивка X409JA в эмуляторе не округляет, для неё строка может быть верной |
+| В, `16 02 E4 00` | при подключении батареи не посылалось: в ней это значение уже стояло. Зато посылается позже, примерно через 0,3 с после старта процессора, при каждом включении. Не объяснено |
+| Г, одно слово после кнопки | то же |
+| Г, от 41 %, примерно через секунду, `12 37 14 9E` и `12 3C 4E 32` | **то же, при 41 %, через 0,96 с.** Бит, который эта страница ждала от настоящей микросхемы, есть |
+
+Предсказание для X409JA от этого стало вероятнее. Подтверждением это не считается.
 
 Источник по регистрам и выводам: [Texas Instruments, BQ24780S, SLUSC27C](https://www.ti.com/lit/gpn/bq24780s), прочитан 30 декабря 2026 года.
 

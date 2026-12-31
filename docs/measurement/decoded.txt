@@ -1,0 +1,191 @@
+# What was on the wires of a real ASUS X415EA on 31 December 2026, decoded. Seconds, then bytes in hexadecimal.
+# 12/13 = charger, 16/17 = battery, 7E = place of the missing thermistor sensor, 90/91 = temperature sensor (write/read).
+# "/" = repeated start, "-" at the end = the last byte was not acknowledged: after a read that is the normal end.
+# Left out: what the battery says about its maker, chemistry and date, repeated temperature readings, and the calls
+# to the silent battery every 5 ms, the five calls to 7E in part 1, and the ordinary polling of the battery once a second.
+# Explained in ../MEASUREMENT.md.
+
+== 1. Adapter plugged in, battery connected on second 32. Time from the rise of the bus lines ==
+0.09966 12 3F 00 08
+0.10012 12 12 08 01
+0.10057 12 14 00 00
+0.10103 12 15 00 00
+0.10149 12 3B 10 CE
+0.10193 12 37 10 96
+0.10237 12 3C 4E 12
+0.10283 12 3D 3F 33
+0.10330 12 39 00 02
+0.73138 12 12 / 13 08 01-
+0.73199 12 12 08 01
+0.73247 12 3D / 13 3F 33-
+0.73305 12 3D 3B 33
+0.73355 12 12 / 13 08 01-
+0.73414 12 12 09 01
+0.73501 12 14 00 01
+0.73550 12 15 D0 20
+0.98418 90 FE / 91 50-
+0.98472 90 0B 50
+0.98569 12 12 / 13 09 01-
+0.98631 12 12 09 01
+1.98361 12 12 / 13 09 01-
+1.98423 12 12 08 01
+31.84445 16 16 / 17 C0 00-
+31.84529 16 02 / 17 E4 00-
+31.84954 16 21 / 17 07 58 34 31 32 2D 34 37-
+31.85287 16 18 / 17 7A 12-
+31.85367 16 19 / 17 AA 1E-
+31.85451 16 0D / 17 0E 00-
+31.85531 16 08 / 17 A4 0B-
+31.85614 16 09 / 17 08 1D-
+31.85695 16 0A / 17 00 00-
+31.85776 16 14 / 17 00 00-
+31.85856 16 15 / 17 00 00-
+31.85939 16 0F / 17 31 02-
+31.86020 16 10 / 17 BB 0F-
+31.86110 12 39 00 22
+31.86160 12 3D / 13 3B 33-
+31.86220 12 3D 3B 33
+31.88675 12 12 / 13 08 01-
+31.88737 12 12 09 01
+33.87934 12 12 / 13 09 01-
+33.87996 12 12 08 01
+33.88058 12 14 40 01
+33.88112 12 15 90 21
+36.86925 12 14 00 0E
+
+== 2. Running laptop (BIOS setup): adapter pulled out, then put back. Time from the start of the file ==
+192.18673 12 3D / 13 3B 33-
+192.18735 12 3D 3F 33
+192.18785 12 12 / 13 08 01-
+192.18843 12 12 08 01
+192.18894 12 12 / 13 08 01-
+192.18955 12 12 09 01
+200.61781 12 12 / 13 09 01-
+200.61842 12 12 09 01
+200.61891 12 3D / 13 3F 33-
+200.61948 12 3D 3B 33
+200.62001 12 12 / 13 09 01-
+200.62061 12 12 08 01
+200.62125 12 14 40 01
+200.62172 12 15 90 21
+204.28635 12 14 00 0E
+# battery current, mA
+188.35978 2153
+189.35641 2155
+190.35299 2154
+191.34958 2156
+192.34616 2139
+193.34273 -2891
+194.33930 -2988
+195.33590 -2996
+196.33250 -2998
+197.32908 -3004
+198.32563 -3018
+199.32219 -3020
+200.31877 -3020
+201.31534 -957
+202.31191 309
+203.30854 310
+204.30511 309
+205.30169 2124
+206.29829 2159
+
+== 3. Battery alone, adapter 4 s later, then the power button three times. Time from the start of the file ==
+0.715 12 3F 00 08
+0.715 12 12 08 01
+0.716 12 14 00 00
+0.716 12 15 00 00
+0.717 12 3B 10 CE
+0.717 12 37 10 96
+0.717 12 3C 4E 12
+0.718 12 3D 3F 33
+0.718 12 39 00 02
+0.811 12 12 / 13 08 01-
+0.812 12 12 09 01
+0.829 12 39 00 22
+0.829 12 3D / 13 3F 33-
+0.830 12 3D 3F 33
+0.879 7E 7E-
+4.821 12 3F 00 08
+4.822 12 12 08 01
+4.822 12 14 00 00
+4.823 12 15 00 00
+4.823 12 3B 10 CE
+4.824 12 37 10 96
+4.824 12 3C 4E 12
+4.825 12 3D 3F 33
+4.825 12 39 00 02
+5.062 standby supplies good (RSMRST#) = 1
+5.453 12 12 / 13 08 01-
+5.454 12 12 08 01
+5.454 12 3D / 13 3F 33-
+5.455 12 3D 3B 33
+5.455 12 12 / 13 08 01-
+5.456 12 12 09 01
+5.473 12 39 00 22
+5.474 12 3D / 13 3B 33-
+5.474 12 3D 3B 33
+5.481 main 3.3 V, seen on the touchpad clock line = 1
+5.724 90 FE / 91 50-
+5.724 90 0B 50
+5.725 12 12 / 13 09 01-
+5.726 12 12 09 01
+5.825 7E 7E-
+6.005 16 02 E4 00
+6.723 12 12 / 13 09 01-
+6.724 12 12 08 01
+6.724 12 14 40 01
+6.725 12 15 90 21
+6.822 7E 7E-
+7.819 7E 7E-
+8.816 7E 7E-
+9.714 12 14 00 0E
+9.813 7E 7E-
+16.136 main 3.3 V, seen on the touchpad clock line = 1
+16.948 main 3.3 V, seen on the touchpad clock line = 0
+18.063 12 12 / 13 08 01-
+18.063 12 12 08 01
+21.640 main 3.3 V, seen on the touchpad clock line = 1
+21.893 90 FE / 91 50-
+21.894 90 0B 50
+21.895 12 12 / 13 08 01-
+21.896 12 12 08 01
+22.180 16 02 E4 00
+23.589 main 3.3 V, seen on the touchpad clock line = 0
+24.703 12 12 / 13 08 01-
+24.703 12 12 08 01
+46.261 main 3.3 V, seen on the touchpad clock line = 1
+46.515 90 FE / 91 50-
+46.515 90 0B 50
+46.516 12 12 / 13 08 01-
+46.517 12 12 08 01
+46.801 16 02 E4 00
+62.121 standby supplies good (RSMRST#) = 0
+62.123 main 3.3 V, seen on the touchpad clock line = 0
+63.426 standby supplies good (RSMRST#) = 1
+63.786 12 12 / 13 08 01-
+63.786 12 12 08 01
+70.176 main 3.3 V, seen on the touchpad clock line = 1
+70.431 90 FE / 91 50-
+70.432 90 0B 50
+70.433 12 12 / 13 08 01-
+70.434 12 12 08 01
+70.713 16 02 E4 00
+115.354 main 3.3 V, seen on the touchpad clock line = 0
+
+== 4. Second try with the adapter, Windows running, battery 26 %. Register=word, W written, R read ==
+105.3 R3D=333B W3D=333F R12=0108 W12=0108 R12=0108 W12=0109    adapter out
+171.2 R12=0109 W12=0109 R3D=333F W3D=333B R12=0109 W12=0108 W14=0140 W15=2190    adapter back
+174.3 W14=0E00
+
+== 5. The battery reaches 41 %. Time from the start of the file ==
+110.503 16 0D / 17 29 00-
+111.4652 12 37 / 13 10 9E-
+111.4658 12 37 14 9E
+111.4663 12 3C / 13 4E 12-
+111.4669 12 3C 4E 32
+
+== 6. Start by plugging in the adapter, battery connected: cell 02 is read, then written although it holds the value ==
+36.1653 16 02 / 17 E4 00-
+36.431 processor reset released (PLTRST#)
+36.7174 16 02 E4 00

@@ -2,6 +2,7 @@
 import unittest
 
 from ec_emulator.board import Board, INT_TICK_TIMER
+from ec_emulator.laptop import Charger
 from ec_emulator.smbus import BYTE_DONE, DEVICE_ERROR, FINISH, LAST_BYTE, START, Device
 
 BASE = 0xF01C00
@@ -62,6 +63,16 @@ class Smbus(unittest.TestCase):
         self.assertEqual(bytes(received), b'MAKER')
         self.assertEqual(self.board.read8(STATUS), FINISH)
         self.assertEqual(len(self.bus.log), 1)
+
+
+class ChargerChip(unittest.TestCase):
+    def test_adapter_bit_follows_the_adapter(self):
+        """Recorded on a real board: 9E14 comes back with the adapter, 9610 is written without it."""
+        charger = Charger()
+        charger.write(0x37, [0x10, 0x96])
+        self.assertEqual(charger.read(0x37, 2), [0x10, 0x9E])
+        charger.adapter = False
+        self.assertEqual(charger.read(0x37, 2), [0x10, 0x96])
 
 
 class Pins(unittest.TestCase):
