@@ -181,6 +181,8 @@ The three models, one run each, scored by a separate fresh checker:
 
 One run per model: a difference of one or two points proves nothing. The task word for word, all the tables, and the mistakes, including those of the people and models who wrote the tests: [docs/EXPERIMENT.md](docs/EXPERIMENT.md).
 
+📊 Tokens, models, hours and every task, for the emulator, the live board and the game: **[docs/STATS.md](docs/STATS.md)**
+
 **A riddle solved: the silent "." key.** With the X515 keyboard, "." and "Num ." sent nothing when pressed, only when released. It is not a fault. The firmware holds back two places of the key grid until the computer tells it "I am ready", with the command `93 00`. After that both keys print. On the factory keyboard the same two places are F9 and the left arrow. See it with your own eyes: `python -m ec_emulator quiet-keys`. Who sends the command on a real laptop, the BIOS or Windows, we do not know.
 
 <a id="measured-en"></a>
@@ -630,6 +632,8 @@ python -m ec_emulator power-fail
 | Баллы из 40 | 37,5 | 35 | 33,5 |
 
 По одному прогону на модель: разница в один-два балла ничего не доказывает. Задание дословно, все таблицы и ошибки, в том числе у самих авторов задач: [docs/EXPERIMENT.md](docs/EXPERIMENT.md#ru).
+
+📊 Токены, модели, часы и каждое задание, для эмулятора, живой платы и игры: **[docs/STATS.md](docs/STATS.md#ru)**
 
 **Разгадано молчание клавиши «.».** С клавиатурой X515 «.» и «Num .» при нажатии не слали ничего, только при отпускании. Это не поломка. Прошивка придерживает два места на сетке клавиш, пока компьютер не сообщит ей «я готов» командой `93 00`. После этого обе клавиши печатают. На родной клавиатуре на этих местах F9 и стрелка влево. Можно увидеть самому: `python -m ec_emulator quiet-keys`. Кто шлёт эту команду на настоящем ноутбуке, BIOS или Windows, мы не знаем.
 
