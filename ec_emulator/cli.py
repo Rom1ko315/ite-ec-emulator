@@ -372,6 +372,21 @@ def cmd_disasm(args):
         pc += size
 
 
+def cmd_trace(args):
+    image = firmware.load(args.firmware)
+    show_image(image)
+    if args.count < 1 or args.after <= 0:
+        raise FirmwareError('--count and --after must be greater than zero')
+    steps = scenarios.trace(image, args.start, args.after, args.count)
+    if steps is None:
+        print(f'The core did not come to {args.start:#x} in {args.after:g} s of model time.')
+        return 1
+    print('One instruction per line. On the right: the registers it changed.')
+    for step in steps:
+        changed = ' '.join(f'r{number}={value:X}' for number, value in step.changed)
+        print(f'{step.address:05x}: {step.code.hex():8}  {step.text:32}  {changed}'.rstrip())
+
+
 # --- entry point --------------------------------------------------------------------------
 
 def main(argv=None):
@@ -414,6 +429,11 @@ def main(argv=None):
     c.add_argument('x409ja', help='X409JA: EC image (128 KB) or full chip dump (16 MB)')
     c.add_argument('x515', help='X515EA: BIOS update file or ZIP from ASUS, or a dump')
     c.add_argument('--out', default='firmware/ec_x515.bin')
+    c = add('trace', cmd_trace, 'execute one instruction at a time and show what each one changes')
+    c.add_argument('start', type=hexadecimal, nargs='?', help='hexadecimal address to begin at (default: wherever the core is)')
+    c.add_argument('--after', type=float, default=2.0, metavar='SECONDS',
+                   help='model time to run first, or to wait for the address (default: 2)')
+    c.add_argument('--count', type=int, default=20, help='instructions to show (default: 20)')
     c = add('disasm', cmd_disasm, 'disassemble a range of your own image')
     c.add_argument('start', type=hexadecimal, help='hexadecimal address')
     c.add_argument('end', type=hexadecimal, help='hexadecimal address')

@@ -71,6 +71,13 @@ class Factory(unittest.TestCase):
         self.assertIsNone(found.build)
         self.assertEqual(found.addresses, versions.FACTORY.addresses)
 
+    def test_trace(self):
+        start = versions.FACTORY.addresses.main_loop
+        steps = scenarios.trace(FACTORY, start, count=30)
+        self.assertEqual((len(steps), steps[0].address), (30, start))
+        self.assertTrue(any(step.changed for step in steps))
+        self.assertIsNone(scenarios.trace(FACTORY, 0x1FFFE, after=0.1))
+
     def test_waits_forever_for_a_missing_signal(self):
         for missing, stage in (('I1', 0x51), ('I2', 0x56), ('I3', 0x57), ('I4', 0x50), ('chipset', 0x54)):
             with self.subTest(missing):
@@ -87,6 +94,20 @@ class EveryVersion(unittest.TestCase):
             if images[build.ec]:
                 with self.subTest(build.ec):
                     self.assertEqual(versions.search(images[build.ec]), build.addresses)
+
+    def test_search_agrees_with_the_siblings(self):
+        """The search may miss an address, but what it finds must be right."""
+        images = [(sibling, find_image(sibling.sha256)) for sibling in versions.SIBLINGS]
+        if not any(image for _, image in images):
+            self.skipTest('no firmware of the X415EA or X515EA, see docs/MEASUREMENT.md')
+        for sibling, image in images:
+            if image:
+                with self.subTest(sibling.ec):
+                    known, found = sibling.addresses, versions.search(image)
+                    missed = {name for name, address in found.found.items() if address is None}
+                    self.assertEqual(missed, {'main_loop'} if sibling.ec == 'X515EAU.204' else set())
+                    self.assertEqual(found.found, {**known.found, **dict.fromkeys(missed)})
+                    self.assertEqual(found.stage_register, known.stage_register)
 
 
 class RealBoard(unittest.TestCase):
@@ -115,6 +136,12 @@ class RealBoard(unittest.TestCase):
 
     def test_x415ea_307(self):
         self.repeat('X415EA.307')
+
+    def test_x415ea_308(self):
+        self.repeat('X415EA.308')
+
+    def test_x415ea_309(self):
+        self.repeat('X415EA.309')
 
 
 @unittest.skipUnless(WITH_X515_KEYS, 'image with the X515 table not found: python -m ec_emulator swap-keys')

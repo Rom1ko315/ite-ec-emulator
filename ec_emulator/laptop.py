@@ -58,8 +58,7 @@ class Laptop(Board):
         self.waits = []                         # (time, pin number, level, stage code)
         wait_for_pin = self.addresses.found['wait_for_pin']
         if wait_for_pin is not None:            # only a note for debugging, so it may be unknown
-            # In the X415EA and X515 builds the third argument is a function and the stage code is the fourth
-            stage = 3 if versions.recognise(self.firmware).sibling else 2
+            stage = self.addresses.stage_register
             self.pc_hooks[wait_for_pin] = lambda: self.waits.append((self.time, self.R[0], self.R[1], self.R[stage]))
         self._s3 = self._s4 = 0
         self.set_input('B0', 0 if adapter else 1)

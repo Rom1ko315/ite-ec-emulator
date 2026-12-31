@@ -41,6 +41,35 @@ def boot(firmware, seconds=3.0):
     return result
 
 
+class Step(NamedTuple):
+    address: int
+    code: bytes
+    text: str
+    changed: list       # (register number, new value)
+
+
+def trace(firmware, start=None, after=2.0, count=20):
+    """One instruction at a time: from the first pass of ``start``, or from wherever the core is ``after`` seconds of model time.
+
+    Returns None if the core never came to ``start`` in that time.
+    """
+    found = versions.recognise(firmware).addresses.found
+    laptop = Laptop(firmware, rating=RATING_45W if found['adc_channels'] and found['adc_masks'] else None)
+    if start is not None:
+        laptop.pc_hooks.setdefault(start, lambda: None)     # a block must begin there, or it would be passed unseen
+    reached = laptop.run(seconds=after, stop_at=start)
+    if start is not None and not reached:
+        return None
+    steps = []
+    for _ in range(count):
+        before, address = list(laptop.R), laptop.pc
+        size, text = nds32.decode(laptop.mem.__getitem__, address)[:2]
+        laptop.step()
+        steps.append(Step(address, bytes(laptop.mem[address:address + size]), text,
+                          [(n, value) for n, value in enumerate(laptop.R) if value != before[n]]))
+    return steps
+
+
 # --- keyboard -----------------------------------------------------------------------
 
 class Key(NamedTuple):

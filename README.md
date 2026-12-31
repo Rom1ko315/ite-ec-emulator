@@ -15,7 +15,7 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 >
 > 📖 **Step by step → [docs/REPRODUCE.md](docs/REPRODUCE.md)** · **The project behind it → [docs/PROJECT.md](docs/PROJECT.md)**
 >
-> 🧪 **Tested on:** Windows 11, Python 3.14; all five versions of the ASUS X409JA controller firmware (BIOS 203–310 from asus.com); four versions for the X415EA and X515EA
+> 🧪 **Tested on:** Windows 11, Python 3.14; all five versions of the ASUS X409JA controller firmware (BIOS 203–310 from asus.com); six versions for the X415EA and X515EA
 >
 > 🔬 **Checked on a real board:** on 31 December 2026 a logic analyser recorded an ASUS X415EA. The first 15 exchanges with the charger agreed with the prediction byte for byte. Photos, screenshots and all the misses → [docs/MEASUREMENT.md](docs/MEASUREMENT.md)
 >
@@ -386,7 +386,7 @@ What we tried here is a combination: a full run of one NDS32 EC firmware against
 - **Confirmed on a real X415EA with X515EAU firmware:** the words to the charger and their order in [ten situations](docs/MEASUREMENT.md#result-en), some of them predicted, some only repeated afterwards. One board, one evening.
 - **Not confirmed:** the charger words of the X409JA itself, most pauses, the pins one by one, and what happens when a signal is missing. Times in milliseconds are estimates.
 - **Pin meanings are guesses** from behaviour. The names in the output were not probed on the board.
-- **One family.** All five firmware versions of the X409JA from asus.com are recognised, and four of the X415EA and X515EA. For those four the laptop around the firmware is still the invented X409JA, except in `measured`. Other laptops need work: see [below](#dev-en).
+- **One family.** All five firmware versions of the X409JA from asus.com are recognised, and six of the X415EA and X515EA. For those six the laptop around the firmware is still the invented X409JA, except in `measured`. Other laptops need work: see [below](#dev-en).
 - Run only on Windows 11 with Python 3.14. For Python 3.10 only the syntax was checked; Linux and macOS were not tried.
 - Not modelled: sleep, the fan, the temperature of the processor, the chip's own watchdog, a reset by holding the power button. The temperature sensor of the board exists only in `measured`. Sleep and the fan were recorded on a real board, see [the measurement](docs/MEASUREMENT.md#rest-en); the fan is modelled in the [laptop simulator](https://github.com/Rom1ko315/interactive-laptop-board-simulator).
 - The NDS32 core was not compared with a reference emulator. The indirect evidence: two independent cores agree on every instruction of this code, and in the third one mistake was found, [in a place these runs never reach](independent-implementations/README.md).
@@ -418,6 +418,7 @@ python independent-implementations/compare.py     all three emulators under the 
 | `smbus`, `smbus --raw` | words sent to the charger, or every transfer as an analyser shows it |
 | `power`, `power-fail --missing I3` | the power button, with and without a missing signal |
 | `swap-keys` | put the X515 key table into your X409JA file (a new file, nothing is flashed) |
+| `trace`, `trace START` | execute one instruction at a time and show which registers it changed: from where the core is after two seconds, or from an address |
 | `disasm START END` | disassemble your own image |
 
 | Folder | What is inside |
@@ -462,7 +463,7 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 >
 > 📖 **По шагам → [docs/REPRODUCE.md](docs/REPRODUCE.md#ru)** · **Проект, из которого это выросло → [docs/PROJECT.md](docs/PROJECT.md#ru)**
 >
-> 🧪 **Проверено на:** Windows 11, Python 3.14; все пять версий прошивки мультиконтроллера ASUS X409JA (BIOS 203–310 с сайта ASUS); четыре версии для X415EA и X515EA
+> 🧪 **Проверено на:** Windows 11, Python 3.14; все пять версий прошивки мультиконтроллера ASUS X409JA (BIOS 203–310 с сайта ASUS); шесть версий для X415EA и X515EA
 >
 > 🔬 **Проверено на живой плате:** 31 декабря 2026 года логический анализатор записал ASUS X415EA. Первые 15 обращений к заряднику совпали с предсказанием байт в байт. Фотографии, скриншоты и все промахи → [docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)
 >
@@ -835,7 +836,7 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 - **Подтверждено на настоящем X415EA с прошивкой X515EAU:** слова заряднику и их порядок в [десяти случаях](docs/MEASUREMENT.md#result-ru); часть из них предсказана, часть только повторена потом. Одна плата, один вечер.
 - **Не подтверждено:** слова заряднику у самого X409JA, большинство пауз, ножки по отдельности и то, что будет, если сигнал пропал. Время в миллисекундах — оценка.
 - **Назначение ножек — догадки** по поведению. На плате их никто не проверял.
-- **Одно семейство.** Узнаются все пять версий прошивки X409JA с сайта ASUS и четыре — X415EA и X515EA. Для этих четырёх ноутбук вокруг прошивки всё ещё придуманный X409JA, кроме команды `measured`. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
+- **Одно семейство.** Узнаются все пять версий прошивки X409JA с сайта ASUS и шесть — X415EA и X515EA. Для этих шести ноутбук вокруг прошивки всё ещё придуманный X409JA, кроме команды `measured`. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
 - Запускали только в Windows 11 с Python 3.14. Для Python 3.10 проверен лишь синтаксис; Linux и macOS не пробовали.
 - Не изображены: сон, вентилятор, температура процессора, собственный сторож микросхемы, сброс долгим удержанием кнопки. Датчик температуры платы есть только в `measured`. Сон и вентилятор мы сняли с живой платы, их записи — в [описании съёмки](docs/MEASUREMENT.md#rest-ru), а вентилятор изображён в [симуляторе ноутбука](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru).
 - Ядро NDS32 с эталонным эмулятором не сравнивалось. Косвенное подтверждение: два независимых ядра согласны на каждой команде этого кода, а в третьем нашлась одна ошибка, [в месте, до которого прогоны не доходят](independent-implementations/README.md#ru).
@@ -867,6 +868,7 @@ python independent-implementations/compare.py     все три эмулятор
 | `smbus`, `smbus --raw` | слова в зарядник либо весь обмен, как его покажет анализатор |
 | `power`, `power-fail --missing I3` | кнопка включения, с пропавшим сигналом и без |
 | `swap-keys` | вставить таблицу клавиш X515 в ваш файл X409JA (новый файл, ничего не прошивается) |
+| `trace`, `trace НАЧАЛО` | выполнять по одной команде и показывать, какие регистры она изменила: с того места, где ядро окажется через две секунды, или с нужного адреса |
 | `disasm НАЧАЛО КОНЕЦ` | разобрать на команды свою копию прошивки |
 
 | Папка | Что внутри |

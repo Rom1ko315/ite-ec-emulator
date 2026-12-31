@@ -7,7 +7,7 @@ differ from the ones in ChromiumOS for the related IT83xx family.
 BYTE_TIME = 9e-5            # seconds per byte on the wire, i.e. about 100 kHz. An assumption.
 
 # status register bits
-FINISH, NACK, DEVICE_ERROR, BYTE_DONE = 0x02, 0x08, 0x20, 0x80
+FINISH, NACK, BYTE_DONE = 0x02, 0x20, 0x80      # NACK: nobody answered. A broken bus would be 0x08
 START, LAST_BYTE = 0x40, 0x20       # control register bits
 PROTOCOLS = ('quick', 'byte', 'byte', 'word', 'process-call', 'block', 'i2c-block', 'i2c')
 DATA_BYTES = {0: 0, 1: 0, 2: 1, 3: 2, 4: 2, 5: 0}
@@ -173,7 +173,7 @@ class SmbusController:
         if device is None:
             if not is_read:
                 transfer.written = [self._reg(c, 4), self._reg(c, 5)][:count]
-            self._later(1, lambda: self._done(c, DEVICE_ERROR))
+            self._later(1, lambda: self._done(c, NACK))
             return
         if protocol == 5:
             if is_read:

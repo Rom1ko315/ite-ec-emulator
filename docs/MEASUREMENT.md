@@ -396,7 +396,7 @@ None of this was needed to check the emulator. It was simply interesting.
 ## What changed in the emulator
 
 - **The bit "adapter present" of the charger.** Bit 11 of register 37 can only be read. The firmware reads the register, changes something and writes it back, so the bit appears in the next word. Version 1.0.0 had it only with `--status-bit`, and then always set. The board shows how it really is: `9E14` with the adapter, `9610` without. Now the emulator does the same, by default. The old behaviour is there with `smbus --plain-charger`.
-- **Four more firmware images are recognised:** X415EA.307, X515EA.307, X515EA.309 and X515EAU.204. The processor core did not have to be changed for any of them.
+- **Four more firmware images are recognised:** X415EA.307, X515EA.307, X515EA.309 and X515EAU.204. The processor core did not have to be changed for any of them. X415EA.308 and X415EA.309 were added later the same day, from the [simulator of the whole laptop](https://github.com/Rom1ko315/interactive-laptop-board-simulator).
 - **New command `measured`:** it repeats the evening in the emulator and compares the words to the charger with the recording. In the three cases around 41 % it looks only at registers 37 and 3C.
 - **New tool:** the recorder for analysers that sigrok cannot start.
 
@@ -427,7 +427,7 @@ RESULT: 12 of 12 recordings repeated (8 s)
 |---|---|
 | X515EAU.204, the one in the board | 12 of 12 |
 | X515EA.307 and 309 | 12 of 12 |
-| X415EA.307, the board's own | 11 of 12, and the twelfth **must** differ: with its own firmware the keys print what is on them |
+| X415EA.307, the board's own, and the newer 308 and 309 | 11 of 12, and the twelfth **must** differ: with its own firmware the keys print what is on them |
 | X409JA, another laptop | 6 of 12. It does not drop the low bits, starts charging in another order and does not look for these sensors on this bus |
 
 The last line shows that the comparison can fail. The decoded words from the wires: [measurement/decoded.txt](measurement/decoded.txt). The raw recordings stay with us, because the battery tells its serial number in them.
@@ -437,7 +437,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 ## What this does not prove
 
 - **It does not confirm the X409JA.** Its prediction is still [waiting](PREDICTION.md#result-en).
-- **It does not tell which firmware is in a board.** All four images of this family say the same words to the charger. We knew the firmware from the chip and from the keys.
+- **It does not tell which firmware is in a board.** All six images of this family say the same words to the charger. We knew the firmware from the chip and from the keys.
 - **Pauses are mostly not confirmed.** The one before the six exchanges is wrong by 0.13 s.
 - The write of `00E4` into the battery is not repeated and not explained.
 - One board, one battery, one evening. The start-up with all eight channels was recorded once.
@@ -845,7 +845,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 ## Что изменилось в эмуляторе
 
 - **Бит «блок есть» у зарядника.** Бит 11 регистра 37 можно только прочитать. Прошивка читает регистр, что-то в нём меняет и пишет обратно, поэтому бит виден в следующем слове. В версии 1.0.0 он был только с ключом `--status-bit` и тогда стоял всегда. Плата показала, как на самом деле: `9E14` с блоком, `9610` без него. Теперь эмулятор делает так же, без всяких ключей. Прежнее поведение осталось: `smbus --plain-charger`.
-- **Узнаёт ещё четыре прошивки:** X415EA.307, X515EA.307, X515EA.309 и X515EAU.204. Ядро процессора ни для одной менять не пришлось.
+- **Узнаёт ещё четыре прошивки:** X415EA.307, X515EA.307, X515EA.309 и X515EAU.204. Ядро процессора ни для одной менять не пришлось. X415EA.308 и X415EA.309 добавлены позже в тот же день, из [симулятора целого ноутбука](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru).
 - **Новая команда `measured`:** повторяет тот вечер в эмуляторе и сверяет слова заряднику с записью. В трёх случаях около 41 % смотрит только на регистры 37 и 3C.
 - **Новый инструмент:** программа записи для анализаторов, которые sigrok не может запустить.
 
@@ -878,7 +878,7 @@ RESULT: 12 of 12 recordings repeated (8 s)
 |---|---|
 | X515EAU.204, та самая из платы | 12 из 12 |
 | X515EA.307 и 309 | 12 из 12 |
-| X415EA.307, родная для платы | 11 из 12, и двенадцатая **обязана** отличаться: с родной прошивкой клавиши печатают то, что на них написано |
+| X415EA.307, родная для платы, и более новые 308 и 309 | 11 из 12, и двенадцатая **обязана** отличаться: с родной прошивкой клавиши печатают то, что на них написано |
 | X409JA, другой ноутбук | 6 из 12. Она не отбрасывает младшие биты, начинает заряд в другом порядке и не ищет эти датчики на этой шине |
 
 Последняя строка показывает, что сверка умеет и не сойтись. Расшифровка слов с проводов: [measurement/decoded.txt](measurement/decoded.txt). Сырые записи остаются у нас: батарея называет в них свой серийный номер.
@@ -888,7 +888,7 @@ RESULT: 12 of 12 recordings repeated (8 s)
 ## Чего это не доказывает
 
 - **X409JA этим не подтверждён.** Его предсказание всё ещё [ждёт](PREDICTION.md#result-ru).
-- **Узнать по шине, какая прошивка в плате, нельзя.** Все четыре прошивки этого семейства говорят заряднику одно и то же. Прошивку мы знали из чипа и по клавишам.
+- **Узнать по шине, какая прошивка в плате, нельзя.** Все шесть прошивок этого семейства говорят заряднику одно и то же. Прошивку мы знали из чипа и по клавишам.
 - **Паузы в основном не подтверждены.** Та, что перед шестью обращениями, ошибочна на 0,13 с.
 - Запись `00E4` в батарею не повторена и не объяснена.
 - Одна плата, одна батарея, один вечер. Запуск всеми восемью каналами снят один раз.

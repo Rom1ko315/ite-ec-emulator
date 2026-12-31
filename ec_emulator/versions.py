@@ -23,9 +23,14 @@ TITLES = {'main_loop': 'the main loop', 'wait_for_pin': 'the function that waits
 
 
 class Addresses:
-    """Addresses of one build. Asking for one that was not found raises FirmwareError."""
+    """Addresses of one build. Asking for one that was not found raises FirmwareError.
 
-    def __init__(self, **found):
+    ``stage_register``: which argument of "the function that waits for a pin" is the stage code. In the X409JA it is
+    the third one (R2); in the X415EA and X515 builds the third is a function and the stage code is the fourth (R3).
+    """
+
+    def __init__(self, stage_register=2, **found):
+        self.stage_register = stage_register
         self.found = {name: found.get(name) for name in TITLES}
 
     def __getattr__(self, name):
@@ -37,7 +42,7 @@ class Addresses:
         return self.found[name]
 
     def __eq__(self, other):
-        return isinstance(other, Addresses) and self.found == other.found
+        return isinstance(other, Addresses) and (self.found, self.stage_register) == (other.found, other.stage_register)
 
     def missing(self):
         return [TITLES[name] for name, address in self.found.items() if address is None]
@@ -82,7 +87,8 @@ FACTORY = BUILDS[0]
 
 # --- sibling boards ------------------------------------------------------------------------
 # Same controller family, other laptops. The addresses were found by comparing the code with the X409JA and
-# reading it. The last one stood in the X415EA whose bus was recorded on 31 December 2026 (docs/MEASUREMENT.md).
+# reading it. On asus.com X415EA.307 is in BIOS 300 and 305, X415EA.308 in 307 and 308, X415EA.309 in 311, 315 and 316.
+# The last one stood in the X415EA whose bus was recorded on 31 December 2026 (docs/MEASUREMENT.md).
 
 class Sibling(NamedTuple):
     board: str              # the laptop this firmware was written for
@@ -95,12 +101,16 @@ class Sibling(NamedTuple):
 def _sibling(board, ec, sha256, main_loop, wait_for_pin, key_table, adc_channels, adc_masks, instructions):
     return Sibling(board, ec, sha256, Addresses(
         main_loop=main_loop, wait_for_pin=wait_for_pin, key_table=key_table, adc_channels=adc_channels, adc_masks=adc_masks,
-        power_state=0x80410, stage_code=0x80419, adapter_watts=0x8056E), instructions)
+        power_state=0x80410, stage_code=0x80419, adapter_watts=0x8056E, stage_register=3), instructions)
 
 
 SIBLINGS = (
     _sibling('X415EA', 'X415EA.307', '27d0a8692e2845876183075730343ef613b65a39b57a27a9fed41cb57dcee866',
              0x3036, 0x138E6, 0x17DE8, 0x14928, 0x17204, 248101),
+    _sibling('X415EA', 'X415EA.308', 'c7fc003b5aa0c78f0925eec68ac18f8b25ab5ad1d37dcced9dc029abf03018e9',
+             0x3036, 0x13946, 0x17E48, 0x14988, 0x17264, 248101),
+    _sibling('X415EA', 'X415EA.309', 'bc39c3a95ed1c969b75c9dc857ff6c5f5ad42a328229426752ff8788afd12e98',
+             0x3036, 0x13A2C, 0x17F40, 0x14A70, 0x1735C, 248137),
     _sibling('X515EA', 'X515EA.307', 'c3bf5c905614931a9fdb0dd091d4279727ed3a6412a47866de769923ef53893c',
              0x3036, 0x138E6, 0x16348, 0x14928, 0x172D4, 248101),
     _sibling('X515EA', 'X515EA.309', '008fd2c8a1397dd9ea62e7f511dd402ab535475d790a13d4a398cdd326ca20c4',
@@ -159,6 +169,7 @@ class Landmark(NamedTuple):
     length: int             # instructions
     fingerprint: str
     found: dict             # name -> instructions whose last numbers add up to the address; () = the stretch itself
+    stage_register: int = 2 # see Addresses; matters only for wait_for_pin
 
 
 LANDMARKS = (
@@ -169,8 +180,13 @@ LANDMARKS = (
     Landmark(8, '1cd25aae4adec13b', {'adc_masks': (5,)}),
     Landmark(31, 'f4798082c9ce7ee1', {'power_state': (0, 1), 'stage_code': (24, 25)}),
     Landmark(8, '14beb4b31abe12c7', {'adapter_watts': (0, 1)}),
+    # The X415EA and X515 builds keep these three elsewhere. The stretches come from the known siblings, one place in each
+    Landmark(12, 'e41f73a01288bf52', {'wait_for_pin': ()}, stage_register=3),
+    Landmark(31, '2aae3dda5fde6297', {'power_state': (0, 1)}),
+    Landmark(12, '16bbef6fb8ef73c8', {'stage_code': (0, 1)}),
 )
 CODE_RANGE = (0x3000, 0x18000)
+VARIABLES, RAM = ('power_state', 'stage_code', 'adapter_watts'), range(0x80000, 0x90000)
 _NUMBER = re.compile(r'-?0x[0-9a-f]+')
 
 
@@ -202,7 +218,7 @@ def _stretch(code, address, length):
 
 def search(image):
     """Find the addresses in the code. A landmark must occur exactly once, otherwise it does not count."""
-    code, found = _code(image), {}
+    code, found, stage_register = _code(image), {}, 2
     for landmark in LANDMARKS:
         places = []
         for address in code:
@@ -214,8 +230,12 @@ def search(image):
         address, texts = places[0]
         for name, parts in landmark.found.items():
             value = sum(int(_NUMBER.findall(texts[part])[-1], 16) for part in parts) if parts else address
+            if value not in (RAM if name in VARIABLES else range(len(image))) or name in found:
+                continue                        # a variable outside the memory, a table outside the image: a wrong find
             found[name] = value
-    return Addresses(**found)
+            if name == 'wait_for_pin':
+                stage_register = landmark.stage_register
+    return Addresses(stage_register, **found)
 
 
 # --- the answer ------------------------------------------------------------------------------------

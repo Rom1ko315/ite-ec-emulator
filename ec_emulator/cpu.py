@@ -50,6 +50,8 @@ class Cpu:
         self.interrupts = 0
         self.sleeping = False
         self.blocks = {}                # address -> (function, instruction count)
+        self.block_limit = 64           # instructions in one block
+        self._single = {}               # the same as blocks, one instruction each: for step()
         self.read_hooks = {}            # I/O offset -> function(offset) -> byte
         self.write_hooks = {}           # I/O offset -> function(offset, value)
         self.pc_hooks = {}              # address -> function(), called before the instruction
@@ -157,7 +159,7 @@ class Cpu:
 
     def _compile(self, start):
         lines, pc, count, end = [], start, 0, None
-        while count < 64:
+        while count < self.block_limit:
             ins = nds32.decode(self.mem.__getitem__, pc)
             lines += ins.code
             count += 1
@@ -215,6 +217,20 @@ class Cpu:
 
     def interrupt_pending(self):
         return False
+
+    def step(self, count=1):
+        """Execute exactly ``count`` instructions; if the core sleeps, first wait for whatever wakes it.
+
+        Interrupts are looked at before every instruction here, and only between blocks in run(). So an
+        interrupt may come a few instructions earlier than in a normal run.
+        """
+        normal = self.blocks, self.block_limit
+        self.blocks, self.block_limit = self._single, 1
+        try:
+            for _ in range(count):
+                self.run(instructions=1)
+        finally:
+            self.blocks, self.block_limit = normal
 
     # --- main loop ----------------------------------------------------------------
 

@@ -3,11 +3,11 @@ import unittest
 
 from ec_emulator.board import Board, INT_TICK_TIMER
 from ec_emulator.laptop import Charger
-from ec_emulator.smbus import BYTE_DONE, DEVICE_ERROR, FINISH, LAST_BYTE, START, Device
+from ec_emulator.smbus import BYTE_DONE, FINISH, LAST_BYTE, NACK, START, Device
 
 BASE = 0xF01C00
 STATUS, CONTROL, COMMAND, ADDRESS, DATA0, DATA1, BLOCK = range(BASE, BASE + 7)
-WORD, BLOCK_PROTOCOL = 3 << 2, 5 << 2
+WORD, BLOCK_PROTOCOL, RAW = 3 << 2, 5 << 2, 7 << 2
 
 
 class Smbus(unittest.TestCase):
@@ -42,7 +42,13 @@ class Smbus(unittest.TestCase):
 
     def test_nobody_answers(self):
         self.start(0x12, 0x3F, WORD)
-        self.assertEqual(self.board.read8(STATUS), DEVICE_ERROR)
+        self.assertEqual(self.board.read8(STATUS), NACK)
+        self.assertFalse(self.bus.log[0].answered)
+
+    def test_nobody_answers_a_raw_transfer(self):
+        """Bit 20 again. Until 1.2.0 this was bit 08, which means a broken bus."""
+        self.start(0x12, 0, RAW)
+        self.assertEqual(self.board.read8(STATUS) & 0x28, 0x20)
         self.assertFalse(self.bus.log[0].answered)
 
     def test_start_bit_reads_back_as_zero(self):

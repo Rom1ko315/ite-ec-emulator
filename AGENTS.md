@@ -5,7 +5,7 @@ Read this before changing anything. The user may write in Russian: answer in the
 ## What this is
 
 An emulator of an ITE embedded controller (Andes NDS32 core) in plain Python 3.10+, no packages. It runs the firmware of
-one laptop, ASUS X409JA, in all five EC versions published by ASUS (30A, 30B, 30C, 30E, 30F), and four images of its siblings X415EA and X515EA. `docs/HOW_IT_WORKS.md` explains the design and lists everything that is made up.
+one laptop, ASUS X409JA, in all five EC versions published by ASUS (30A, 30B, 30C, 30E, 30F), and six images of its siblings X415EA and X515EA. `docs/HOW_IT_WORKS.md` explains the design and lists everything that is made up.
 
 | File | Job |
 |---|---|
@@ -28,7 +28,7 @@ The game does not run on the main processor, never write that it does. It is our
 ## Check your work
 
 ```
-python -m unittest                                       # without firmware 17 tests are skipped
+python -m unittest                                       # without firmware 21 tests are skipped
 python -m ec_emulator fetch                              # only if the user agrees to a 5 MB download from ASUS
 python -m ec_emulator check                              # must end with 7 of 7
 python -m ec_emulator versions --fetch                   # 27 MB from ASUS, ask first; must end with 45 of 45
@@ -64,7 +64,8 @@ see section 4 of `docs/EXPERIMENT.md`.
 2. Check the core: `python -m ec_emulator disasm 0 40 --firmware firmware/new.bin`. Reasonable jumps mean NDS32. Older ITE chips use an 8051 core; this
    emulator cannot run them.
 3. `boot`. The message `STOPPED` shows the first unknown thing. An endless loop before the main loop usually means a register that never answers:
-   disassemble around the reported address and see which register and bit it waits for.
+   disassemble around the reported address and see which register and bit it waits for. `trace ADDRESS` executes one instruction at a time
+   and shows what each one changes.
 4. Find the addresses. `versions.py` searches for them by itself and names what it did not find. For the rest, disassemble and look.
    Then add a `Build` (X409JA) or a `Sibling` (another board) with the fingerprint of the image and the addresses. Other pins or another keyboard: make a copy of `x409ja.py`. Good landmarks:
    - the main loop ends with a `standby` instruction;

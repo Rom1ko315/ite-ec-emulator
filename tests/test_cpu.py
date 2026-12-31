@@ -186,6 +186,29 @@ class Flow(unittest.TestCase):
         self.assertGreaterEqual(cpu.time, 0.5)
         self.assertLess(cpu.executed, 10)
 
+    def test_one_step_is_one_instruction(self):
+        code = [movi(0, 0), movi(1, 5), alu1(0, 0, 0, 1), imm(0x28, 1, 1, -1), branch_zero(3, 1, -8)]
+        whole, cpu = run(*code), Cpu(b''.join(code) + jump(0) + bytes(60), speed=1000)
+        seen = []
+        while cpu.pc != 20:
+            seen.append(cpu.pc)
+            cpu.step()
+            self.assertEqual(cpu.executed, len(seen))
+        self.assertEqual(seen, [0, 4] + [8, 12, 16] * 5)
+        self.assertEqual((cpu.R, cpu.clock), (whole.R, whole.clock))
+        self.assertEqual(cpu.blocks, {})                    # the short blocks do not get into the normal run
+        cpu.run(instructions=1)
+        self.assertEqual(cpu.block_limit, 64)
+
+    def test_a_step_waits_while_the_core_sleeps(self):
+        cpu = Cpu(STANDBY + movi(5, 1) + jump(0) + bytes(60), speed=1000)
+        line = []
+        cpu.interrupt_pending = lambda: bool(line)
+        cpu.at(0.5, lambda: line.append(1))
+        cpu.step(2)
+        self.assertEqual((cpu.R[5], cpu.executed), (1, 2))
+        self.assertGreaterEqual(cpu.time, 0.5)
+
     def test_sleep_with_nothing_to_wake_it_is_reported(self):
         with self.assertRaises(EmulatorStop):
             Cpu(STANDBY + bytes(60)).run()       # no events, no interrupts
