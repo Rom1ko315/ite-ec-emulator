@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img"><title>Start-up: seconds after the adapter was plugged in and the controller woke up</title><rect width="1200" height="600" rx="10" fill="#191919"/>
+<text x="28.0" y="34.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">Start-up: seconds after the adapter was plugged in and the controller woke up</text>
+<line x1="320.5" y1="56.0" x2="320.5" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="320.5" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.0 s</text>
+<line x1="462.1" y1="56.0" x2="462.1" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="462.1" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.2 s</text>
+<line x1="603.6" y1="56.0" x2="603.6" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="603.6" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.4 s</text>
+<line x1="745.1" y1="56.0" x2="745.1" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="745.1" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.6 s</text>
+<line x1="886.7" y1="56.0" x2="886.7" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="886.7" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.8 s</text>
+<line x1="1028.2" y1="56.0" x2="1028.2" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="1028.2" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">1.0 s</text>
+<line x1="1169.7" y1="56.0" x2="1169.7" y2="300.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="1169.7" y="320.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">1.2 s</text>
+<circle cx="28" cy="88" r="8" fill="#8a5a3a" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="94.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH2</text>
+<text x="92.0" y="94.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">standby supplies good</text>
+<path d="M250.0 106H490.8V70H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="168" r="8" fill="#f08020" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="174.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH6</text>
+<text x="92.0" y="174.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">main supplies on</text>
+<path d="M250.0 186H786.6V150H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="248" r="8" fill="#111111" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="254.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH1</text>
+<text x="92.0" y="254.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">processor may start</text>
+<path d="M250.0 266H958.3V230H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="320.5" y1="128.0" x2="490.8" y2="128.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="320.5" y1="123.0" x2="320.5" y2="133.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="490.8" y1="123.0" x2="490.8" y2="133.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="405.6" y="119.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">0.24 s</text>
+<line x1="490.8" y1="128.0" x2="786.6" y2="128.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="490.8" y1="123.0" x2="490.8" y2="133.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="786.6" y1="123.0" x2="786.6" y2="133.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="638.7" y="119.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">0.418 s</text>
+<line x1="786.6" y1="208.0" x2="958.3" y2="208.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="786.6" y1="203.0" x2="786.6" y2="213.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="958.3" y1="203.0" x2="958.3" y2="213.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="872.5" y="199.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">0.243 s</text>
+<text x="28.0" y="372.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">Reboot from Windows</text>
+<line x1="250.0" y1="392.0" x2="250.0" y2="560.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="250.0" y="580.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.0 s</text>
+<line x1="480.0" y1="392.0" x2="480.0" y2="560.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="480.0" y="580.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.1 s</text>
+<line x1="710.0" y1="392.0" x2="710.0" y2="560.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="710.0" y="580.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.2 s</text>
+<line x1="940.0" y1="392.0" x2="940.0" y2="560.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="940.0" y="580.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.3 s</text>
+<line x1="1170.0" y1="392.0" x2="1170.0" y2="560.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="1170.0" y="580.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0.4 s</text>
+<circle cx="28" cy="416" r="8" fill="#8a5a3a" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="422.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH2</text>
+<text x="92.0" y="422.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">standby supplies good</text>
+<path d="M250.0 400H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="470" r="8" fill="#f08020" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="476.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH6</text>
+<text x="92.0" y="476.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">main supplies on</text>
+<path d="M250.0 454H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="524" r="8" fill="#111111" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="530.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH1</text>
+<text x="92.0" y="530.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">processor may start</text>
+<path d="M250.0 508H508.8V540H863.8V508H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="508.8" y1="526.0" x2="863.8" y2="526.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="508.8" y1="521.0" x2="508.8" y2="531.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="863.8" y1="521.0" x2="863.8" y2="531.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="686.3" y="517.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">0.154 s</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img"><title>Импульсы на ровных оборотах, 0,1 с</title><rect width="1200" height="480" rx="10" fill="#191919"/>
+<text x="28.0" y="34.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">Импульсы на ровных оборотах, 0,1 с</text>
+<line x1="250.0" y1="56.0" x2="250.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="250.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">0 мс</text>
+<line x1="434.0" y1="56.0" x2="434.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="434.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">20 мс</text>
+<line x1="618.0" y1="56.0" x2="618.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="618.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">40 мс</text>
+<line x1="802.0" y1="56.0" x2="802.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="802.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">60 мс</text>
+<line x1="986.0" y1="56.0" x2="986.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="986.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">80 мс</text>
+<line x1="1170.0" y1="56.0" x2="1170.0" y2="130.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="1170.0" y="150.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">100 мс</text>
+<circle cx="28" cy="92" r="8" fill="#9a9a9a" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="98.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH5</text>
+<text x="92.0" y="98.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">вентилятор</text>
+<path d="M250.0 122H265.5V86H322.0V122H379.2V86H435.6V122H492.9V86H549.7V122H606.9V86H663.4V122H720.6V86H777.0V122H834.3V86H890.7V122H947.9V86H1004.8V122H1062.0V86H1118.5V122H1170.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<line x1="492.9" y1="76.0" x2="606.9" y2="76.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="492.9" y1="71.0" x2="492.9" y2="81.0" stroke="#efefef" stroke-width="1.5"/>
+<line x1="606.9" y1="71.0" x2="606.9" y2="81.0" stroke="#efefef" stroke-width="1.5"/>
+<text x="549.9" y="67.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600"></text>
+<text x="616.9" y="72.0" font-size="14" fill="#a6a6a6" text-anchor="start" font-weight="400">12,4 мс = один импульс, пол-оборота</text>
+<text x="28.0" y="204.0" font-size="18" fill="#efefef" text-anchor="start" font-weight="600">Обороты в минуту: придержали пальцем и отпустили</text>
+<line x1="250.0" y1="430.0" x2="1170.0" y2="430.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="238.0" y="435.0" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">0</text>
+<line x1="250.0" y1="366.7" x2="1170.0" y2="366.7" stroke="#3a3a3a" stroke-width="1"/>
+<text x="238.0" y="371.7" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">1000</text>
+<line x1="250.0" y1="303.3" x2="1170.0" y2="303.3" stroke="#3a3a3a" stroke-width="1"/>
+<text x="238.0" y="308.3" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">2000</text>
+<line x1="250.0" y1="240.0" x2="1170.0" y2="240.0" stroke="#3a3a3a" stroke-width="1"/>
+<text x="238.0" y="245.0" font-size="14" fill="#a6a6a6" text-anchor="end" font-weight="400">3000</text>
+<text x="388.9" y="456.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">280 с</text>
+<text x="562.5" y="456.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">290 с</text>
+<text x="736.0" y="456.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">300 с</text>
+<text x="909.6" y="456.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">310 с</text>
+<text x="1083.2" y="456.0" font-size="14" fill="#a6a6a6" text-anchor="middle" font-weight="400">320 с</text>
+<circle cx="28" cy="230" r="8" fill="#9a9a9a" stroke="#d0d0d0" stroke-width="1.5"/>
+<text x="46.0" y="236.0" font-size="17" fill="#efefef" text-anchor="start" font-weight="600">CH5</text>
+<text x="92.0" y="236.0" font-size="15" fill="#a6a6a6" text-anchor="start" font-weight="400">вентилятор</text>
+<path d="M258.7 276.1L267.4 276.1L276.0 276.1L284.7 276.1L293.4 276.1L302.1 276.1L310.8 276.1L319.4 276.1L328.1 276.1L336.8 276.1L345.5 276.1L354.2 276.1L362.8 276.1L371.5 276.1L380.2 276.1L388.9 278.0L397.5 276.1L406.2 276.1L414.9 276.1L423.6 276.1L432.3 297.0L440.9 373.0L449.6 430.0L458.3 430.0L467.0 430.0L475.7 430.0L484.3 430.0L493.0 430.0L501.7 430.0L510.4 430.0L519.1 430.0L527.7 430.0L536.4 430.0L545.1 430.0L553.8 430.0L562.5 430.0L571.1 430.0L579.8 430.0L588.5 430.0L597.2 430.0L605.8 430.0L614.5 430.0L623.2 430.0L631.9 430.0L640.6 430.0L649.2 430.0L657.9 430.0L666.6 430.0L675.3 430.0L684.0 430.0L692.6 430.0L701.3 430.0L710.0 430.0L718.7 430.0L727.4 430.0L736.0 430.0L744.7 430.0L753.4 430.0L762.1 430.0L770.8 403.4L779.4 325.5L788.1 264.7L796.8 253.3L805.5 251.4L814.2 251.4L822.8 251.4L831.5 251.4L840.2 253.3L848.9 253.3L857.5 253.3L866.2 255.2L874.9 255.2L883.6 255.2L892.3 255.2L900.9 257.1L909.6 257.1L918.3 257.1L927.0 259.0L935.7 259.0L944.3 260.9L953.0 260.9L961.7 260.9L970.4 262.8L979.1 262.8L987.7 262.8L996.4 264.7L1005.1 264.7L1013.8 264.7L1022.5 266.6L1031.1 266.6L1039.8 266.6L1048.5 268.5L1057.2 270.4L1065.8 270.4L1074.5 268.5L1083.2 270.4L1091.9 272.3L1100.6 272.3L1109.2 272.3L1117.9 272.3L1126.6 274.2L1135.3 274.2L1144.0 276.1L1152.6 276.1L1161.3 274.2L1170.0 276.1" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="605.8" y="416.0" font-size="15" fill="#efefef" text-anchor="middle" font-weight="400">держат, 19 с</text>
+<text x="809.5" y="241.4" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">2820</text>
+<text x="319.4" y="266.1" font-size="15" fill="#efefef" text-anchor="middle" font-weight="600">2430</text>
+</svg>

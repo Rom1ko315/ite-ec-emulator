@@ -184,7 +184,7 @@ The file is BIOS 316 for the X515EA, 8.4 MB, from its support page. [Step by ste
 
 ![The live board: a page built from the recordings, at the moment when the processor starts](docs/measurement/live-start.jpg)
 
-The whole evening, with the wiring, the trouble with a cheap analyser, a healthy start-up step by step, the fan held by a finger and every miss: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md)**.
+The whole evening, with [every soldering point and its signal](docs/MEASUREMENT.md#points-en), the trouble with a cheap analyser, a healthy start-up step by step, the fan held by a finger and every miss: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md)**.
 
 <a id="versions-en"></a>
 
@@ -595,7 +595,7 @@ python -m ec_emulator measured
 
 ![«Живая плата»: страница, собранная по записям, в момент, когда стартует процессор](docs/measurement/live-start.jpg)
 
-Весь вечер целиком, с проводами, проблемами дешёвого анализатора, исправным запуском по шагам, вентилятором под пальцем и каждым промахом: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)**.
+Весь вечер целиком, с [каждой точкой пайки и её сигналом](docs/MEASUREMENT.md#points-ru), проблемами дешёвого анализатора, исправным запуском по шагам, вентилятором под пальцем и каждым промахом: **[docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)**.
 
 <a id="versions-ru"></a>
 

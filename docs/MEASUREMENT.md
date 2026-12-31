@@ -17,7 +17,7 @@ You can repeat the comparison without a laptop and without an analyser: [here is
 
 *Eight signals and ground. The grey boxes in the photos cover labels with serial numbers.*
 
-**On this page:** [the laptop](#laptop-en) · [what was written down before](#before-en) · [the wires](#wires-en) · [trouble with the analyser](#trouble-en) · [how the evening went](#evening-en) · [result](#result-en) · [what we got wrong](#misses-en) · [**before and after hardware**](#before-after-en) · [a start-up, step by step](#startup-en) · [fan, sleep, touchpad](#rest-en) · [what changed in the emulator](#changes-en) · [repeat it](#repeat-en) · [what this does not prove](#limits-en)
+**On this page:** [the laptop](#laptop-en) · [what was written down before](#before-en) · [the wires](#wires-en) · [**the points and their signals**](#points-en) · [trouble with the analyser](#trouble-en) · [how the evening went](#evening-en) · [result](#result-en) · [what we got wrong](#misses-en) · [**before and after hardware**](#before-after-en) · [a start-up, step by step](#startup-en) · [fan, sleep, touchpad](#rest-en) · [what changed in the emulator](#changes-en) · [repeat it](#repeat-en) · [what this does not prove](#limits-en)
 
 <a id="laptop-en"></a>
 
@@ -83,7 +83,7 @@ The analyser is the cheap kind: 24 MHz, eight channels, no name on it. The owner
 | CLK | blue | not used | |
 | GND | **green** | ground | |
 
-**How the points were found.** With the board view of exactly this revision, never on the chip itself: its pins are too close together. The place of every point was then marked on the owner's own photo of the board. We do not publish part numbers from the board file.
+**How the points were found.** With the board view of exactly this revision, never on the chip itself: its pins are too close together. The place of every point was then marked on the owner's own photo of the board. We do not publish part numbers from the board file. All the points are shown [below](#points-en).
 
 **How a wire was checked before power was applied**, one at a time:
 
@@ -92,6 +92,106 @@ The analyser is the cheap kind: 24 MHz, eight channels, no name on it. The owner
 3. For the bus, volts with the adapter connected: **3.3 V on both lines**. An input of such an analyser must not see more than about 3.6 V here. Only then the hook.
 
 Never connect the analyser to 19 V, the main supply line, the battery or the coils. Put the hooks on and take them off without power.
+
+<a id="points-en"></a>
+
+## The points and their signals
+
+These are the pictures by which the owner soldered. On the left is the place on the board, on the right the same place enlarged; the red circle is the point. The coloured dot is the colour of the wire. The signals under them are cut from the real recordings, not drawn by hand.
+
+**Reading the signals.** The analyser knows only two states: high and low. On the two bus lines high was 3.3 V by the multimeter; on the others we did not measure it. So the pictures show *when* a line changes, not how many volts it has.
+
+**How the points were chosen.** Three rules: the point is on the side that is open when the bottom cover is off; it is larger than a pin of the controller; and there is nothing dangerous next to it.
+
+### GND, green: ground
+
+![The copper ring around a screw hole](measurement/points/gnd.jpg)
+
+**What it is.** A bare copper ring around a hole, connected to the ground of the board.
+
+**Why.** Every signal is measured against ground. Without this wire the analyser sees noise. It is connected first and taken off last. The ring is large, so the joint holds.
+
+### CH3 white and CH4 red: the talk with the charger and the battery
+
+| CH3, clock | CH4, data |
+|---|---|
+| ![Point of the clock line](measurement/points/ch3.jpg) | ![Point of the data line](measurement/points/ch4.jpg) |
+
+**What it is.** The two wires of the SMBus. The controller, the charger, the battery and the temperature sensor all hang on them. The clock beats the time, the data line carries the bits.
+
+**Why these signals.** This is the main check of the whole evening. The emulator predicted words, and words can be seen only here.
+
+**Why this place.** Each line has a small resistor that pulls it up to 3.3 V. We took the end that faces the controller. The pins of the controller itself are too close together, and at the battery connector the full battery voltage is right next to the same lines.
+
+![Nine orders to the charger, and the first one enlarged](measurement/signals/bus-en.svg)
+
+**What you see.** Nine blocks, nine orders. Enlarged, the first one is four bytes: the address of the charger, the register, and the number `0800` with its low byte first. The clock makes nine beats per byte: eight bits and one for "received".
+
+### CH2 brown: the standby supplies are good
+
+![Point of the signal RSMRST#](measurement/points/ch2.jpg)
+
+**What it is.** `RSMRST#`. With this line the controller tells the chipset: the standby supplies are there, you may wake up.
+
+**Why this signal.** It is the first milestone of a start-up. If it stays low, nothing later can happen, and the fault has to be looked for in the standby supplies.
+
+**Why this place.** A round tinned dot at the corner of the controller, easy to solder to.
+
+### CH6 orange: switch on the main supplies
+
+![Point of the command for the main supplies](measurement/points/ch6.jpg)
+
+**What it is.** An output of the controller, pin E0 in this emulator. High means: switch on the main supplies of the board.
+
+**Why this signal.** It is a decision of the firmware itself, so the emulator must make the same one.
+
+**Why this place.** A narrow strip of bare copper, a jumper on the line, at the edge of the board under the controller. Between this wire and ground there were 3.5 kΩ: not a short, not a break.
+
+### CH1 black: the processor may start
+
+![Point of the signal PLTRST#](measurement/points/ch1.jpg)
+
+**What it is.** `PLTRST#`, the reset of the platform. Low: the processor is held. High: it runs.
+
+**Why this signal.** It is the finish line. When it rises, the controller has done its part of the start-up.
+
+**Why this place.** Two empty pads of a part that is not fitted. The upper one carries the signal. **The lower one is ground:** bridged with solder, the laptop would not start. We measured 80 kΩ to ground before applying power.
+
+These three lines are best seen together:
+
+![Start-up and reboot on the lines CH2, CH6 and CH1](measurement/signals/start-en.svg)
+
+**What you see.** A healthy start: three steps, one after another, always in this order. On a dead board, look for the first step that is missing. Below is a reboot from Windows: only the processor is reset, the supplies do not even notice.
+
+### CH5 grey: the speed of the fan
+
+![Point of the fan pulses](measurement/points/ch5.jpg)
+
+**What it is.** The tachometer. The fan sends pulses, the controller counts them.
+
+**Why this signal.** It shows whether the fan really turns and how the controller reacts when it does not.
+
+**Why this place.** Another tinned dot. The connector of the fan also carries 5 V, and that is too much for the analyser.
+
+![Fan pulses, and the speed while a finger holds the fan](measurement/signals/fan-en.svg)
+
+**What you see.** Above, single pulses: one every 12.4 ms. With two pulses per turn, the usual number, that is about 2,430 rpm. Below, the finger: the speed falls to zero, and after the release the fan runs faster than before for a while.
+
+### CH7 violet and CH8 yellow: the touchpad
+
+| CH7, clock | CH8, data |
+|---|---|
+| ![Point of the touchpad clock](measurement/points/ch7.jpg) | ![Point of the touchpad data](measurement/points/ch8.jpg) |
+
+**What it is.** The I²C bus between the touchpad and the processor. The controller has nothing to do with it.
+
+**Why these signals.** Not for the emulator. The owner asked whether a finger could be seen on the wires, and it could.
+
+**Why this place.** Two resistors of 33 Ω side by side, one in each line, under the tip of the heat pipe. The colours were meant the other way round. Which line is the clock we saw only in the recording.
+
+![Nine reports of the touchpad, and one of them enlarged](measurement/signals/touchpad-en.svg)
+
+**What you see.** While the finger is on the pad, a report arrives about every 7 ms. Each contains the position of the finger. Thousands of such reports make [the drawing below](#rest-en).
 
 <a id="trouble-en"></a>
 
@@ -364,7 +464,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 
 *Восемь сигналов и земля. Серые плашки на фото закрывают наклейки с серийными номерами.*
 
-**На этой странице:** [ноутбук](#laptop-ru) · [что записали заранее](#before-ru) · [провода](#wires-ru) · [проблемы с анализатором](#trouble-ru) · [как прошёл вечер](#evening-ru) · [результат](#result-ru) · [где мы ошиблись](#misses-ru) · [**до железа и после**](#before-after-ru) · [запуск по шагам](#startup-ru) · [вентилятор, сон, тачпад](#rest-ru) · [что изменилось в эмуляторе](#changes-ru) · [повторить](#repeat-ru) · [чего это не доказывает](#limits-ru)
+**На этой странице:** [ноутбук](#laptop-ru) · [что записали заранее](#before-ru) · [провода](#wires-ru) · [**точки пайки и их сигналы**](#points-ru) · [проблемы с анализатором](#trouble-ru) · [как прошёл вечер](#evening-ru) · [результат](#result-ru) · [где мы ошиблись](#misses-ru) · [**до железа и после**](#before-after-ru) · [запуск по шагам](#startup-ru) · [вентилятор, сон, тачпад](#rest-ru) · [что изменилось в эмуляторе](#changes-ru) · [повторить](#repeat-ru) · [чего это не доказывает](#limits-ru)
 
 <a id="laptop-ru"></a>
 
@@ -430,7 +530,7 @@ The last line shows that the comparison can fail. The decoded words from the wir
 | CLK | синий | не используется | |
 | GND | **зелёный** | земля | |
 
-**Как искали точки.** По файлу платы ровно этой ревизии и никогда на самой микросхеме: её ножки слишком близко друг к другу. Потом место каждой точки отмечали на фото платы, снятом владельцем. Номера деталей из файла платы мы не публикуем.
+**Как искали точки.** По файлу платы ровно этой ревизии и никогда на самой микросхеме: её ножки слишком близко друг к другу. Потом место каждой точки отмечали на фото платы, снятом владельцем. Номера деталей из файла платы мы не публикуем. Все точки показаны [ниже](#points-ru).
 
 **Как проверяли провод до подачи питания,** по одному:
 
@@ -439,6 +539,106 @@ The last line shows that the comparison can fail. The decoded words from the wir
 3. Для шины ещё вольты с подключённым блоком: **3,3 В на обеих линиях**. Больше примерно 3,6 В на вход такого анализатора подавать нельзя. И только потом крючок.
 
 Не подключайте анализатор к 19 В, главной линии питания, батарее и дросселям. Крючки ставьте и снимайте без питания.
+
+<a id="points-ru"></a>
+
+## Точки пайки и их сигналы
+
+Это те самые картинки, по которым паял владелец. Слева место на плате, справа оно же крупно, красный кружок — точка. Цветной кружочек показывает цвет провода. Сигналы под ними вырезаны из настоящих записей, а не нарисованы от руки.
+
+**Как читать сигналы.** Анализатор различает только два состояния: высокий уровень и низкий. На двух линиях шины высокий — это 3,3 В по мультиметру, на остальных мы его не мерили. Поэтому на картинках видно, *когда* линия переключилась, а не сколько на ней вольт.
+
+**Как выбирали точки.** Три правила: точка на той стороне, что открыта при снятой нижней крышке; она крупнее ножки мультиконтроллера; рядом нет ничего опасного.
+
+### GND, зелёный: земля
+
+![Медное кольцо вокруг отверстия под винт](measurement/points/gnd.jpg)
+
+**Что это.** Голое медное кольцо вокруг отверстия, соединённое с землёй платы.
+
+**Зачем.** Любой сигнал меряется относительно земли. Без этого провода анализатор видит шум. Его подключают первым и снимают последним. Кольцо большое, пайка держится.
+
+### CH3 белый и CH4 красный: разговор с зарядником и батареей
+
+| CH3, такт | CH4, данные |
+|---|---|
+| ![Точка линии такта](measurement/points/ch3.jpg) | ![Точка линии данных](measurement/points/ch4.jpg) |
+
+**Что это.** Два провода шины SMBus. На них висят мультиконтроллер, зарядник, батарея и датчик температуры. Такт отбивает ритм, по линии данных идут биты.
+
+**Зачем эти сигналы.** Это главная проверка всего вечера. Эмулятор предсказал слова, а слова видно только здесь.
+
+**Почему это место.** На каждой линии стоит маленький резистор, который подтягивает её к 3,3 В. Мы взяли его конец со стороны мультиконтроллера. Ножки самой микросхемы слишком близко друг к другу, а у разъёма батареи рядом с этими же линиями полное напряжение батареи.
+
+![Девять приказов заряднику и первый из них крупно](measurement/signals/bus-ru.svg)
+
+**Что видно.** Девять пачек — девять приказов. Крупно первый: четыре байта, то есть адрес зарядника, регистр и число `0800` младшим байтом вперёд. На каждый байт девять тактов: восемь битов и один на ответ «принял».
+
+### CH2 коричневый: дежурные питания готовы
+
+![Точка сигнала RSMRST#](measurement/points/ch2.jpg)
+
+**Что это.** `RSMRST#`. Этой линией мультиконтроллер говорит чипсету: дежурные питания есть, можно просыпаться.
+
+**Зачем этот сигнал.** Это первая веха запуска. Если он остался внизу, дальше ничего произойти не может, и искать надо в дежурных питаниях.
+
+**Почему это место.** Круглый лужёный бугорок у угла мультиконтроллера, к нему легко припаяться.
+
+### CH6 оранжевый: включить основные питания
+
+![Точка команды на основные питания](measurement/points/ch6.jpg)
+
+**Что это.** Выход мультиконтроллера, ножка E0 в этом эмуляторе. Высокий уровень — включить основные питания платы.
+
+**Зачем этот сигнал.** Это решение самой прошивки, значит, и эмулятор должен принять такое же.
+
+**Почему это место.** Узкая полоска голой меди, перемычка на линии, у края платы под мультиконтроллером. Между этим проводом и землёй было 3,5 кОм: не замкнуто и не оборвано.
+
+### CH1 чёрный: процессору можно стартовать
+
+![Точка сигнала PLTRST#](measurement/points/ch1.jpg)
+
+**Что это.** `PLTRST#`, общий сброс. Низкий уровень — процессор держат, высокий — он работает.
+
+**Зачем этот сигнал.** Это финиш. Когда он поднялся, мультиконтроллер свою часть запуска выполнил.
+
+**Почему это место.** Две пустые площадки от детали, которую на плату не поставили. На верхней сигнал. **Нижняя — земля:** замкни их припоем, и ноутбук не запустится. До подачи питания намерили 80 кОм на землю.
+
+Эти три линии лучше смотреть вместе:
+
+![Запуск и перезагрузка на линиях CH2, CH6 и CH1](measurement/signals/start-ru.svg)
+
+**Что видно.** Исправный запуск: три ступеньки одна за другой, в таком порядке. На мёртвой плате ищите первую, которой нет. Ниже перезагрузка из Windows: сбрасывают только процессор, питания этого даже не замечают.
+
+### CH5 серый: обороты вентилятора
+
+![Точка импульсов вентилятора](measurement/points/ch5.jpg)
+
+**Что это.** Тахометр. Вентилятор шлёт импульсы, мультиконтроллер их считает.
+
+**Зачем этот сигнал.** Видно, крутится ли вентилятор на самом деле и что делает мультиконтроллер, если нет.
+
+**Почему это место.** Ещё один лужёный бугорок. На самом разъёме вентилятора есть ещё и 5 В, для анализатора это много.
+
+![Импульсы вентилятора и обороты, пока его держат пальцем](measurement/signals/fan-ru.svg)
+
+**Что видно.** Сверху отдельные импульсы, один каждые 12,4 мс. При двух импульсах на оборот, а это обычное число, выходит около 2430 об/мин. Снизу палец: обороты падают до нуля, а после отпускания вентилятор какое-то время крутится быстрее, чем раньше.
+
+### CH7 фиолетовый и CH8 жёлтый: тачпад
+
+| CH7, такт | CH8, данные |
+|---|---|
+| ![Точка такта тачпада](measurement/points/ch7.jpg) | ![Точка данных тачпада](measurement/points/ch8.jpg) |
+
+**Что это.** Шина I²C между тачпадом и процессором. Мультиконтроллер к ней отношения не имеет.
+
+**Зачем эти сигналы.** Не для эмулятора. Владелец спросил, будет ли видно палец по проводам, и его стало видно.
+
+**Почему это место.** Два резистора по 33 Ом рядом, по одному в каждой линии, под кончиком тепловой трубки. Цвета задумывались наоборот. Какая линия такт, стало ясно только по записи.
+
+![Девять отчётов тачпада и один из них крупно](measurement/signals/touchpad-ru.svg)
+
+**Что видно.** Пока палец на тачпаде, отчёт приходит примерно каждые 7 мс. В каждом — где палец. Из тысяч таких отчётов и вышел [рисунок ниже](#rest-ru).
 
 <a id="trouble-ru"></a>
 
