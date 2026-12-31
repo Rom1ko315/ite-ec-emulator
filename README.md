@@ -14,7 +14,7 @@
 >
 > *"I'm simply thrilled, and my jaw is on the floor with amazement."* (the owner)
 >
-> 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+> 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
 <a id="ai-en"></a>
 
@@ -459,7 +459,7 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 >
 > *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
 >
-> 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+> 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
 <a id="ai-ru"></a>
 
