@@ -11,6 +11,8 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 
 > ⬇️ **Download (zip, no install, needs Python 3.10+) → [latest release »](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 >
+> 🖥️ **See it with a face → [Interactive Laptop Board Simulator »](https://github.com/Rom1ko315/interactive-laptop-board-simulator)**: a whole ASUS X415EA around this emulator. [Run it in your browser](https://rom1ko315.github.io/interactive-laptop-board-simulator/)
+>
 > 📖 **Step by step → [docs/REPRODUCE.md](docs/REPRODUCE.md)** · **The project behind it → [docs/PROJECT.md](docs/PROJECT.md)**
 >
 > 🧪 **Tested on:** Windows 11, Python 3.14; all five versions of the ASUS X409JA controller firmware (BIOS 203–310 from asus.com); four versions for the X415EA and X515EA
@@ -331,7 +333,7 @@ The main thing was missing: a measurement on a live board. It came sooner than e
 
 ## What comes next
 
-**Coming soon: a simulator of a whole laptop.** This emulator has no face, it prints text. The next project gives it one: the ASUS X415EA on your screen, with the real controller firmware running inside. Press its power button, pull out the adapter, drain the battery, type on its keyboard, cut a line on the board, and watch what the firmware decides. It will know what was measured on the real board and will say honestly what is only a model. **It will have a repository of its own, and the link will appear here as soon as it is ready.**
+✅ **Done the same day: [a simulator of a whole laptop](https://github.com/Rom1ko315/interactive-laptop-board-simulator).** This emulator has no face, it prints text. The new project gives it one: the ASUS X415EA on your screen, with the real controller firmware running inside. Press its power button, pull out the adapter, drain the battery, type on its keyboard, cut a line on the board, and watch what the firmware decides. It shows which numbers were measured on the real board and which are only a model. **[Open it in your browser](https://rom1ko315.github.io/interactive-laptop-board-simulator/)**, with a BIOS file from the ASUS website.
 
 > ✅ **Done the same day: [PROGAR](progar/README.md), our own shooter in the spirit of Doom, runs on the real controller, and a snake-like game, WIRE, is next to it.** The joke below is kept as it was written that morning.
 >
@@ -386,7 +388,7 @@ What we tried here is a combination: a full run of one NDS32 EC firmware against
 - **Pin meanings are guesses** from behaviour. The names in the output were not probed on the board.
 - **One family.** All five firmware versions of the X409JA from asus.com are recognised, and four of the X415EA and X515EA. For those four the laptop around the firmware is still the invented X409JA, except in `measured`. Other laptops need work: see [below](#dev-en).
 - Run only on Windows 11 with Python 3.14. For Python 3.10 only the syntax was checked; Linux and macOS were not tried.
-- Not modelled: sleep, the fan, the temperature of the processor, the chip's own watchdog, a reset by holding the power button. The temperature sensor of the board exists only in `measured`. Sleep and the fan were recorded on a real board, see [the measurement](docs/MEASUREMENT.md#rest-en); modelling them is the job of the coming [laptop simulator](#next-en).
+- Not modelled: sleep, the fan, the temperature of the processor, the chip's own watchdog, a reset by holding the power button. The temperature sensor of the board exists only in `measured`. Sleep and the fan were recorded on a real board, see [the measurement](docs/MEASUREMENT.md#rest-en); the fan is modelled in the [laptop simulator](https://github.com/Rom1ko315/interactive-laptop-board-simulator).
 - The NDS32 core was not compared with a reference emulator. The indirect evidence: two independent cores agree on every instruction of this code, and in the third one mistake was found, [in a place these runs never reach](independent-implementations/README.md).
 - The owner did not check every key. Whether "." and "Num ." are silent on a real laptop before it reports that it is ready, for example in the BIOS setup, was not tried.
 
@@ -455,6 +457,8 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 Это небольшая программа на Python: без установки, без дополнительных пакетов, без облака, ничего никуда не отправляет. Написана для одного ноутбука, ASUS X409JA, но запускает и прошивки его родственников X415EA и X515EA. Три ИИ-модели в виде опыта написали по такому эмулятору с нуля. Здесь лучший из них, приведённый в порядок, два других для сравнения и вся история.
 
 > ⬇️ **Скачать (zip, без установки, нужен Python 3.10+) → [последний релиз »](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
+>
+> 🖥️ **То же самое с лицом → [Interactive Laptop Board Simulator »](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru)**: целый ASUS X415EA вокруг этого эмулятора. [Запустить в браузере](https://rom1ko315.github.io/interactive-laptop-board-simulator/?lang=ru)
 >
 > 📖 **По шагам → [docs/REPRODUCE.md](docs/REPRODUCE.md#ru)** · **Проект, из которого это выросло → [docs/PROJECT.md](docs/PROJECT.md#ru)**
 >
@@ -778,7 +782,7 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 
 ## Что дальше
 
-**Скоро: симулятор целого ноутбука.** У этого эмулятора нет лица, он печатает текст. Следующий проект его даст: ASUS X415EA у вас на экране, а внутри работает настоящая прошивка мультиконтроллера. Можно нажать кнопку включения, выдернуть блок, посадить батарею, понажимать клавиши, перерезать линию на плате и смотреть, что решит прошивка. Он будет опираться на то, что снято с живой платы, и честно говорить, где только модель. **У него будет свой репозиторий, ссылка появится здесь, как только он будет готов.**
+✅ **Сделано в тот же день: [симулятор целого ноутбука](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru).** У этого эмулятора нет лица, он печатает текст. Новый проект его даёт: ASUS X415EA у вас на экране, а внутри работает настоящая прошивка мультиконтроллера. Можно нажать кнопку включения, выдернуть блок, посадить батарею, понажимать клавиши, перерезать линию на плате и смотреть, что решит прошивка. Видно, какие числа измерены на живой плате, а какие — только модель. **[Открыть в браузере](https://rom1ko315.github.io/interactive-laptop-board-simulator/?lang=ru)**, понадобится BIOS с сайта ASUS.
 
 > ✅ **Сделано в тот же день: [PROGAR](progar/README.md#ru), наш шутер в духе Doom, идёт на настоящем мультиконтроллере, а рядом с ним WIRE, игра вроде змейки.** Шутку ниже оставили такой, какой она была утром.
 >
@@ -833,7 +837,7 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 - **Назначение ножек — догадки** по поведению. На плате их никто не проверял.
 - **Одно семейство.** Узнаются все пять версий прошивки X409JA с сайта ASUS и четыре — X415EA и X515EA. Для этих четырёх ноутбук вокруг прошивки всё ещё придуманный X409JA, кроме команды `measured`. Другие ноутбуки требуют работы, см. [ниже](#dev-ru).
 - Запускали только в Windows 11 с Python 3.14. Для Python 3.10 проверен лишь синтаксис; Linux и macOS не пробовали.
-- Не изображены: сон, вентилятор, температура процессора, собственный сторож микросхемы, сброс долгим удержанием кнопки. Датчик температуры платы есть только в `measured`. Сон и вентилятор мы сняли с живой платы, их записи — в [описании съёмки](docs/MEASUREMENT.md#rest-ru), а изображать их будет [симулятор ноутбука](#next-ru).
+- Не изображены: сон, вентилятор, температура процессора, собственный сторож микросхемы, сброс долгим удержанием кнопки. Датчик температуры платы есть только в `measured`. Сон и вентилятор мы сняли с живой платы, их записи — в [описании съёмки](docs/MEASUREMENT.md#rest-ru), а вентилятор изображён в [симуляторе ноутбука](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru).
 - Ядро NDS32 с эталонным эмулятором не сравнивалось. Косвенное подтверждение: два независимых ядра согласны на каждой команде этого кода, а в третьем нашлась одна ошибка, [в месте, до которого прогоны не доходят](independent-implementations/README.md#ru).
 - Каждую клавишу владелец не проверял. Молчат ли «.» и «Num .» на настоящем ноутбуке, пока он не сообщил о готовности, например в настройках BIOS, не пробовали.
 
