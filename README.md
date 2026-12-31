@@ -67,8 +67,6 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 >
 > On 31 December 2026 **PROGAR**, our own shooter in the spirit of Doom, started on a real ASUS X415EA. The world, the walls, the enemies and the keys are all calculated by the **ITE IT5125**, the little chip that reads the keyboard and charges the battery, and it goes on doing both. About 15 frames per second, 11.7 KB of code, 804 bytes of memory. From the first idea about simulation to this picture: about sixteen hours.
 >
-> *"I'm simply thrilled, and my jaw is on the floor with amazement."* (the owner)
->
 > 🎬 **[Watch the video](https://www.youtube.com/watch?v=xEATdScgVQU)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
 <a id="ai-en"></a>
@@ -513,8 +511,6 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 > [![PROGAR на настоящем ASUS X415EA](progar/media/play.gif)](progar/README.md#ru)
 >
 > 31 декабря 2026 года **PROGAR**, наш собственный шутер в духе Doom, запустился на настоящем ASUS X415EA. Мир, стены, врагов и клавиши считает **ITE IT5125**, маленькая микросхема, которая опрашивает клавиатуру и заряжает батарею, причём обе эти работы она продолжает. Около 15 кадров в секунду, 11,7 КБ кода, 804 байта памяти. От первой мысли о симуляции до этой картинки прошло около шестнадцати часов.
->
-> *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
 >
 > 🎬 **[Смотреть видео](https://www.youtube.com/watch?v=xEATdScgVQU)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
