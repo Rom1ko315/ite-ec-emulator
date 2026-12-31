@@ -315,7 +315,9 @@ So from the first idea about simulation to a shooter inside the controller took 
 
 ## Who is the girl in the corner
 
-**Server-tan came to visit from here: [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os).** She is a character of the owner's other project. She got lost and wandered in from the repo next door.
+**Server-tan came to visit from here: [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os).** She got lost and wandered in from the repo next door.
+
+**Server-tan (her name, her look, her drawings) is a character of [Rom1ko315](https://github.com/Rom1ko315), the owner of both projects.** She was created with the help of AI: Claude drew her for the owner.
 
 ![The menu, with Server-tan](media/menu.jpg)
 
@@ -324,7 +326,7 @@ So from the first idea about simulation to a shooter inside the controller took 
 ## Rights and risks
 
 - The firmware belongs to ASUS and ITE and is not included. The image you build contains it, so **do not publish that image**. It also holds the serial number of your laptop.
-- The code is under the [MIT license](../LICENSE). Server-tan is a character of this project's owner and is not covered by it.
+- The code is under the [MIT license](../LICENSE). Server-tan is a character of [Rom1ko315](https://github.com/Rom1ko315), created with the help of AI, and is not covered by it.
 - PROGAR is not connected with id Software, ASUS, ITE or Intel. Names are used only to explain things.
 - You do this at your own risk. A BIOS update may remove the game or refuse to install; we have not tried.
 
@@ -646,7 +648,9 @@ python make_usb.py game E:\
 
 ## Кто эта девушка в углу
 
-**Сервер-тян пришла в гости отсюда: [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os).** Это персонаж другого проекта владельца. Она заблудилась и забрела из соседнего репозитория.
+**Сервер-тян пришла в гости отсюда: [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os).** Она заблудилась и забрела из соседнего репозитория.
+
+**Сервер-тян (имя, внешность, рисунки) — персонаж [Rom1ko315](https://github.com/Rom1ko315), владельца обоих проектов.** Создана с помощью ИИ: её для владельца нарисовал Claude.
 
 ![Меню с Сервер-тян](media/menu.jpg)
 
@@ -655,6 +659,6 @@ python make_usb.py game E:\
 ## Права и риски
 
 - Прошивка принадлежит ASUS и ITE, здесь её нет. В образе, который вы соберёте, она есть, поэтому **не выкладывайте этот образ**. В нём ещё и серийный номер вашего ноутбука.
-- Код под [лицензией MIT](../LICENSE). Сервер-тян — персонаж владельца проекта, на неё лицензия не распространяется.
+- Код под [лицензией MIT](../LICENSE). Сервер-тян — персонаж [Rom1ko315](https://github.com/Rom1ko315), создана с помощью ИИ, на неё лицензия не распространяется.
 - PROGAR не связан с id Software, ASUS, ITE и Intel. Названия упомянуты только для объяснения.
 - Всё это вы делаете на свой риск. Обновление BIOS может стереть игру или не установиться: мы не пробовали.
