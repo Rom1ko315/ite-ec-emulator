@@ -46,7 +46,7 @@ class Smbus(unittest.TestCase):
         self.assertFalse(self.bus.log[0].answered)
 
     def test_nobody_answers_a_raw_transfer(self):
-        """Bit 20 again. Until 1.2.0 this was bit 08, which means a broken bus."""
+        """Bit 20 again. Up to version 1.2.0 this was bit 08, which means a broken bus."""
         self.start(0x12, 0, RAW)
         self.assertEqual(self.board.read8(STATUS) & 0x28, 0x20)
         self.assertFalse(self.bus.log[0].answered)

@@ -10,7 +10,7 @@
 
 ![PROGAR on a real ASUS X415EA](media/play.gif)
 
-🎬 **[Watch the video on YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Download everything needed to repeat it](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+🎬 **[Watch the video on YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Download everything needed to repeat it](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
 PROGAR is our own game in the spirit of the classic shooters of the nineties: corridors inside a burnt motherboard, a hot-air gun that overheats, three kinds of living faults, three fuses to collect and a connector to reach. **It is not Doom itself:** the engine, the level, the enemies and the pictures are ours. The joke in our README was "and after that, naturally, Doom", so the owner calls it Doom in the video.
 
@@ -343,7 +343,7 @@ So from the first idea about simulation to a shooter inside the controller took 
 
 ![PROGAR на настоящем ASUS X415EA](media/play.gif)
 
-🎬 **[Смотреть видео на YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Скачать всё, что нужно для повтора](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+🎬 **[Смотреть видео на YouTube](https://www.youtube.com/watch?v=xEATdScgVQU)** · ⬇️ **[Скачать всё, что нужно для повтора](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
 
 PROGAR — наша собственная игра в духе классических шутеров девяностых: коридоры внутри горелой платы, паяльный фен, который перегревается, три вида оживших неисправностей, три предохранителя и разъём, до которого надо дойти. **Это не сам Doom:** движок, уровень, враги и картинки свои. В нашем README была шутка «а потом, конечно же, Doom», поэтому в видео владелец так его и называет.
 
