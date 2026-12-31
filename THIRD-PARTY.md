@@ -29,6 +29,12 @@ Nothing below was copied into the repository. Facts were taken from it: instruct
 
 The projects listed under "Related work" in the README were only read. Nothing from them is used here.
 
+## PROGAR
+
+The game, its level and its pictures were made for this project. No code or data of id Software or of any other game is used.
+`progar/src/server_tan.h` shows Server-tan, a character of this project's owner from [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os); she is not covered by the MIT license.
+Building from the sources needs Zig (the `ziglang` package), which is not included. The ready files contain only our own code.
+
 ---
 
 # 🇷🇺 Сторонние материалы
@@ -47,3 +53,7 @@ The projects listed under "Related work" in the README were only read. Nothing f
 Источники из таблицы выше служили справочником. Из них взяты факты: кодировка команд, номера регистров, смысл битов. Текст оттуда не копировался.
 
 Проекты из раздела «Похожие проекты» в README только читали. Здесь из них ничего не взято.
+
+**PROGAR.** Игра, уровень и картинки сделаны для этого проекта. Кода и данных id Software или других игр в ней нет.
+В `progar/src/server_tan.h` — Сервер-тян, персонаж владельца проекта из [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os); на неё лицензия MIT не распространяется.
+Для сборки из исходников нужен Zig (пакет `ziglang`), здесь его нет. В готовых файлах только наш код.

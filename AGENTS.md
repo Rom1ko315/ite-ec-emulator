@@ -22,6 +22,9 @@ one laptop, ASUS X409JA, in all five EC versions published by ASUS (30A, 30B, 30
 | `ec_emulator/firmware.py` | download, extraction, known fingerprints |
 | `ec_emulator/keyboard_swap.py` | builds the image with the X515 key table |
 
+`progar/` is a separate thing: two games that run inside the real controller, the scripts that add them to a dump, and the UEFI program that shows them.
+The game does not run on the main processor, never write that it does. It is our own game, not Doom. `progar/README.md` says what was proven on hardware and what only here.
+
 ## Check your work
 
 ```
@@ -47,7 +50,7 @@ see section 4 of `docs/EXPERIMENT.md`.
    "repeated afterwards" apart: `measured.py` has a field for it.
 4. **Never edit the recorded words in `measured.py`** to make a run agree, and **do not correct the tables in `docs/PREDICTION.md` after a measurement.** Write the result into its last section.
 5. An unknown instruction or register must stop the run or be reported. Never skip it to get further.
-6. Nothing here writes to a chip, and it should stay so. If the user wants to flash something, show them the warnings in `docs/REPAIR_STORY.md`.
+6. Nothing here writes to a chip, and it should stay so. `progar/make_bios.py` builds files only. Do not make it accept unknown firmware, one read instead of two, or an existing output file. If the user wants to flash something, show them the warnings in `docs/REPAIR_STORY.md`.
 7. No packages. No code copied from binutils, Linux or ChromiumOS: their licenses differ. Use them as reference.
 8. **Never run an image with the addresses of another one.** Take them from `Laptop.addresses` or `versions.recognise()`. An unknown address
    raises `FirmwareError`; do not replace that with a default. This mistake was made once and gave believable wrong words, see `docs/VERSIONS.md`.

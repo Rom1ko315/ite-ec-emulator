@@ -5,6 +5,17 @@
 
 **🇬🇧 English** · [🇷🇺 Русский](#ru)
 
+> # 🔥 A first-person shooter now runs INSIDE the keyboard controller
+> ## It does NOT run on the Core i3. The i3 only puts the picture on the screen.
+>
+> [![PROGAR on a real ASUS X415EA](progar/media/play.gif)](progar/README.md)
+>
+> On 31 December 2026 **PROGAR**, our own shooter in the spirit of Doom, started on a real ASUS X415EA. The world, the walls, the enemies and the keys are all calculated by the **ITE IT5125**, the little chip that reads the keyboard and charges the battery, and it goes on doing both. About 15 frames per second, 11.7 KB of code, 804 bytes of memory. From the first idea about simulation to this picture: about sixteen hours.
+>
+> *"I'm simply thrilled, and my jaw is on the floor with amazement."* (the owner)
+>
+> 🎬 **[Watch the video](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
+
 **Runs the firmware of a laptop's embedded controller on an ordinary PC, to find out what the motherboard is waiting for when it does not start.**
 
 It is a small Python program: no installation, no dependencies, no cloud, nothing is sent anywhere. It was written for one laptop, the ASUS X409JA, and also runs the firmware of its siblings X415EA and X515EA. Three AI models each wrote such an emulator from scratch as an experiment; this repository holds the best one, cleaned up, plus the other two for comparison and the whole story.
@@ -301,6 +312,8 @@ The main thing was missing: a measurement on a live board. It came sooner than e
 
 **Coming soon: a simulator of a whole laptop.** This emulator has no face, it prints text. The next project gives it one: the ASUS X415EA on your screen, with the real controller firmware running inside. Press its power button, pull out the adapter, drain the battery, type on its keyboard, cut a line on the board, and watch what the firmware decides. It will know what was measured on the real board and will say honestly what is only a model. **It will have a repository of its own, and the link will appear here as soon as it is ready.**
 
+> ✅ **Done the same day: [PROGAR](progar/README.md), our own shooter in the spirit of Doom, runs on the real controller, and a snake-like game, WIRE, is next to it.** The joke below is kept as it was written that morning.
+>
 > 🎮 **And after that, naturally, Doom.**
 > Well, Snake first: written for the embedded controller itself and tried on real hardware. Half of the work is already done, after all. The keyboard has been connected to this chip since the factory. :)
 
@@ -391,6 +404,7 @@ python independent-implementations/compare.py     all three emulators under the 
 | `tests/` | the core is tested on tiny hand-made programs without any firmware |
 | `tools/` | the recorder for cheap logic analysers that sigrok cannot start |
 | `docs/` | the documents linked above |
+| `progar/` | the game inside the controller: scripts, ready files, sources, [its own page](progar/README.md) |
 
 ### Improving it with an AI agent
 
@@ -402,6 +416,7 @@ The project is meant to be adapted: another laptop, another EC, a better model o
 
 - **The firmware belongs to ASUS and ITE.** It is not in this repository. The program downloads it from the manufacturer's website to your computer. This project is not connected with ASUS or ITE. The MIT license covers only the code and documents here.
 - **The emulator is harmless:** it reads files and prints text. It never writes to a chip.
+- **[PROGAR](progar/README.md) is not:** its scripts only build files, but you then flash one of them yourself. Read its warnings first.
 - **Flashing is not harmless.** The command `swap-keys` builds a new file as in the repair story. Writing such a file into a chip can brick a laptop. You need a programmer, your own copy of the chip read twice, and the BitLocker recovery key. Read [docs/REPAIR_STORY.md](docs/REPAIR_STORY.md#warning-en) first.
 
 License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](THIRD-PARTY.md).
@@ -413,6 +428,17 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 # 🇷🇺 Русский
 
 [🇬🇧 English](#en) · **🇷🇺 Русский**
+
+> # 🔥 Шутер от первого лица теперь идёт ВНУТРИ контроллера клавиатуры
+> ## Игра идёт НЕ на Core i3. Он здесь только выводит картинку на экран.
+>
+> [![PROGAR на настоящем ASUS X415EA](progar/media/play.gif)](progar/README.md#ru)
+>
+> 31 декабря 2026 года **PROGAR**, наш собственный шутер в духе Doom, запустился на настоящем ASUS X415EA. Мир, стены, врагов и клавиши считает **ITE IT5125**, маленькая микросхема, которая опрашивает клавиатуру и заряжает батарею, причём обе эти работы она продолжает. Около 15 кадров в секунду, 11,7 КБ кода, 804 байта памяти. От первой мысли о симуляции до этой картинки прошло около шестнадцати часов.
+>
+> *«Я просто в восторге, и у меня просто челюсть на полу от удивления».* (владелец)
+>
+> 🎬 **[Смотреть видео](https://github.com/Rom1ko315/ite-ec-emulator/releases/download/progar-v1.0.0/progar_video.mp4)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/tag/progar-v1.0.0)**
 
 **Запускает прошивку мультиконтроллера ноутбука на обычном компьютере, чтобы узнать, чего ждёт материнская плата, когда ноутбук не включается.**
 
@@ -712,6 +738,8 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 
 **Скоро: симулятор целого ноутбука.** У этого эмулятора нет лица, он печатает текст. Следующий проект его даст: ASUS X415EA у вас на экране, а внутри работает настоящая прошивка мультиконтроллера. Можно нажать кнопку включения, выдернуть блок, посадить батарею, понажимать клавиши, перерезать линию на плате и смотреть, что решит прошивка. Он будет опираться на то, что снято с живой платы, и честно говорить, где только модель. **У него будет свой репозиторий, ссылка появится здесь, как только он будет готов.**
 
+> ✅ **Сделано в тот же день: [PROGAR](progar/README.md#ru), наш шутер в духе Doom, идёт на настоящем мультиконтроллере, а рядом с ним WIRE, игра вроде змейки.** Шутку ниже оставили такой, какой она была утром.
+>
 > 🎮 **А потом, конечно же, Doom.**
 > Ладно, сначала змейка: написать её прямо для мультиконтроллера и проверить на настоящем железе. Полдела ведь уже сделано: клавиатуру к нему подключили ещё на заводе :)
 
@@ -802,6 +830,7 @@ python independent-implementations/compare.py     все три эмулятор
 | `tests/` | ядро проверяется на крошечных самодельных программах, прошивка для этого не нужна |
 | `tools/` | программа записи для дешёвых анализаторов, которые sigrok не может запустить |
 | `docs/` | документы по ссылкам выше |
+| `progar/` | игра внутри мультиконтроллера: скрипты, готовые файлы, исходники, [своя страница](progar/README.md#ru) |
 
 ### Как доработать под себя с помощью ИИ-агента
 
@@ -813,6 +842,7 @@ python independent-implementations/compare.py     все три эмулятор
 
 - **Прошивка принадлежит ASUS и ITE.** В репозитории её нет. Программа скачивает её с сайта производителя на ваш компьютер. Проект не связан ни с ASUS, ни с ITE. Лицензия MIT действует только на код и документы отсюда.
 - **Эмулятор безвреден:** он читает файлы и печатает текст. В микросхемы он ничего не пишет.
+- **[PROGAR](progar/README.md#ru) — нет:** скрипты только собирают файлы, но один из них вы потом прошиваете сами. Сначала прочитайте предупреждения.
 - **Прошивать — не безвредно.** Команда `swap-keys` собирает новый файл, как в истории ремонта. Запись такого файла в микросхему может превратить ноутбук в кирпич. Нужны программатор, своя копия микросхемы, считанная дважды, и ключ восстановления BitLocker. Сначала прочитайте [docs/REPAIR_STORY.md](docs/REPAIR_STORY.md#warning-ru).
 
 Лицензия: [MIT](LICENSE), только код и документы. Справочники: [THIRD-PARTY.md](THIRD-PARTY.md).
