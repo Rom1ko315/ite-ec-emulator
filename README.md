@@ -355,10 +355,7 @@ The main thing was missing: a measurement on a live board. It came sooner than e
 
 ✅ **Done the same day: [a simulator of a whole laptop](https://github.com/Rom1ko315/interactive-laptop-board-simulator).** This emulator has no face, it prints text. The new project gives it one: the ASUS X415EA on your screen, with the real controller firmware running inside. Press its power button, pull out the adapter, drain the battery, type on its keyboard, cut a line on the board, and watch what the firmware decides. It shows which numbers were measured on the real board and which are only a model. **[Open it in your browser](https://rom1ko315.github.io/interactive-laptop-board-simulator/)**, with a BIOS file from the ASUS website.
 
-> ✅ **Done the same day: [PROGAR](progar/README.md), our own shooter in the spirit of Doom, runs on the real controller, and a snake-like game, WIRE, is next to it.** It was half the work it could have been — ASUS engineers had already wired the keyboard to the controller at the factory. The joke below is kept as it was written that morning.
->
-> 🎮 **And after that, naturally, Doom.**
-> Well, Snake first: written for the embedded controller itself and tried on real hardware. Half of the work is already done, after all. The keyboard has been connected to this chip since the factory. :)
+> ✅ **Done the same day: [PROGAR](progar/README.md), our own shooter in the spirit of Doom, runs on the real controller, and a snake-like game, WIRE, is next to it.** It was half the work it could have been — ASUS engineers had already wired the keyboard to the controller at the factory. :)
 
 And the serious part of the list: record the X409JA itself, and see on a real board what happens when a signal is missing.
 
@@ -825,10 +822,7 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 
 ✅ **Сделано в тот же день: [симулятор целого ноутбука](https://github.com/Rom1ko315/interactive-laptop-board-simulator#ru).** У этого эмулятора нет лица, он печатает текст. Новый проект его даёт: ASUS X415EA у вас на экране, а внутри работает настоящая прошивка мультиконтроллера. Можно нажать кнопку включения, выдернуть блок, посадить батарею, понажимать клавиши, перерезать линию на плате и смотреть, что решит прошивка. Видно, какие числа измерены на живой плате, а какие — только модель. **[Открыть в браузере](https://rom1ko315.github.io/interactive-laptop-board-simulator/?lang=ru)**, понадобится BIOS с сайта ASUS.
 
-> ✅ **Сделано в тот же день: [PROGAR](progar/README.md#ru), наш шутер в духе Doom, идёт на настоящем мультиконтроллере, а рядом с ним WIRE, игра вроде змейки.** Вышло вдвое проще, чем могло бы: клавиатуру к мультиконтроллеру инженеры ASUS подключили ещё на заводе. Шутку ниже оставили такой, какой она была утром.
->
-> 🎮 **А потом, конечно же, Doom.**
-> Ладно, сначала змейка: написать её прямо для мультиконтроллера и проверить на настоящем железе. Полдела ведь уже сделано: клавиатуру к нему подключили ещё на заводе :)
+> ✅ **Сделано в тот же день: [PROGAR](progar/README.md#ru), наш шутер в духе Doom, идёт на настоящем мультиконтроллере, а рядом с ним WIRE, игра вроде змейки.** Вышло вдвое проще, чем могло бы: клавиатуру к мультиконтроллеру инженеры ASUS подключили ещё на заводе :)
 
 А из серьёзного: снять шину самого X409JA и посмотреть на живой плате, что будет, если сигнал пропал.
 
