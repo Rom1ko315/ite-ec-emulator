@@ -373,12 +373,6 @@ Real messages of 30 December, translated from Russian.
 
 > "Amazing, I'm impressed." *(after them)*
 
-> "If this is used in work, then in theory it really should take diagnostics to a completely higher level: if they managed the EC, then network, sound and other chips could, say, be calculated too, in theory, if there is a data sheet and a logic diagram."
-
-The agent's answer to that was more careful. The controller worked out because we had *its firmware*. For a network or sound chip there is usually no such file. From a data sheet one can calculate the conditions a chip needs, not what goes on inside it.
-
-> "The main thing is that it's clearly described how to repeat this." *(about this repository)*
-
 <a id="related-en"></a>
 
 ## Related work
@@ -839,12 +833,6 @@ two quiet keys after 93 00     wake up    wake up    wake up       wake up      
 > «Мне интересно, хватит ли на такое мощности». *(перед эмуляторами)*
 
 > «Удивительно, я впечатлён». *(после них)*
-
-> «Если это использовать в работе — то это прям должно, в теории, вывести процесс диагностики на совершенно более высокий уровень, ведь если потянули ЕС, то можно и, условно, сеть, звук и прочие микрухи просчитывать, в теории, если будет даташит и логическая схема».
-
-Агент ответил осторожнее. С мультиконтроллером вышло потому, что была *его прошивка*. У микросхем сети и звука такого файла обычно нет. По даташиту можно посчитать условия, которые нужны микросхеме для работы, но не то, что происходит у неё внутри.
-
-> «Главное, чтоб понятно было описано, как повторить это». *(об этом репозитории)*
 
 <a id="related-ru"></a>
 
