@@ -19,9 +19,11 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 >
 > 🔬 **Checked on a real board:** on 31 December 2026 a logic analyser recorded an ASUS X415EA. The first 15 exchanges with the charger agreed with the prediction byte for byte. Photos, screenshots and all the misses → [docs/MEASUREMENT.md](docs/MEASUREMENT.md)
 >
+> 🕹️ **Micro Claude OS & a benchmark:** the same controller now runs a shooter *and* a Dhrystone benchmark — about **4.2 DMIPS**, 386-class — while the laptop keeps working normally → [Micro Claude OS](demo/README.md) · [the numbers](docs/DHRYSTONE.md)
+>
 > ⚠️ **Only part of the result was confirmed on a real laptop, and the firmware is not included** — see [limits](#limits-en) and [rights](#note-en).
 
-**On this page:** [start here](#intro-en) · [🔥 the game inside the controller](#progar-en) · [🤖 the AI models](#ai-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [**checked on a real board**](#measured-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [what comes next](#next-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
+**On this page:** [start here](#intro-en) · [🔥 the game inside the controller](#progar-en) · [🕹️ Micro Claude OS & Dhrystone](#demo-en) · [🤖 the AI models](#ai-en) · [repeat it in 5 minutes](#reproduce-en) · [what came out](#results-en) · [**checked on a real board**](#measured-en) · [five firmware versions](#versions-en) · [the project behind this](#project-en) · [repairs](#repairs-en) · [how we got here](#how-en) · [what comes next](#next-en) · [in the owner's words](#words-en) · [related work](#related-en) · [limits](#limits-en) · [for developers](#dev-en) · [rights and risks](#note-en)
 
 ---
 
@@ -70,6 +72,22 @@ It is a small Python program: no installation, no dependencies, no cloud, nothin
 > On 31 December 2026 **PROGAR**, our own shooter in the spirit of Doom, started on a real ASUS X415EA. The world, the walls, the enemies and the keys are all calculated by the **ITE IT5125**, the little chip that reads the keyboard and charges the battery, and it goes on doing both. About 15 frames per second, 11.7 KB of code, 804 bytes of memory. From the first idea about simulation to this picture: about sixteen hours.
 >
 > 🎬 **[Watch the video](https://www.youtube.com/watch?v=xEATdScgVQU)** · 📖 **[How it works and how to repeat it](progar/README.md)** · ⬇️ **[Files and scripts](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
+
+<a id="demo-en"></a>
+
+> # 🕹️ It grew into a tiny system — and a benchmark settled the "486" question
+> ## "Micro Claude OS": a boot splash, a menu and apps (the shooter, a wire game, Dhrystone, Morse, a shell) in the empty tail of the controller's firmware. And the laptop keeps working completely normally — keyboard, charging and all.
+>
+> On 1 January 2027 the combined image started on a real ASUS X415EA. The same chip also ran **Dhrystone 2.1**, the classic benchmark: the controller measures about **4.2 DMIPS** — not a 486 as the video guessed, but close to a **386**. The Core i3 beside it is about **4 200×** faster.
+>
+> | Processor | DMIPS | |
+> |---|---:|---|
+> | Core i3-1115G4, one core | ≈17 840 | measured here |
+> | 486DX-40 | ≈20 | interpolated from neighbours |
+> | **ITE IT5125E** | **≈4.2** | **measured here** |
+> | 386DX-40, no optimisation | ≈4.5 | reference |
+>
+> 📖 **[Micro Claude OS: how it works and how to repeat it](demo/README.md)** · 📊 **[Dhrystone: ITE vs 386 vs 486 vs Core i3](docs/DHRYSTONE.md)** · 🖼️ **[Photos from the laptop](docs/GALLERY.md)**
 
 <a id="ai-en"></a>
 
@@ -469,9 +487,11 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 >
 > 🔬 **Проверено на живой плате:** 31 декабря 2026 года логический анализатор записал ASUS X415EA. Первые 15 обращений к заряднику совпали с предсказанием байт в байт. Фотографии, скриншоты и все промахи → [docs/MEASUREMENT.md](docs/MEASUREMENT.md#ru)
 >
+> 🕹️ **Micro Claude OS и бенчмарк:** тот же мультиконтроллер теперь гоняет шутер *и* бенчмарк Dhrystone — около **4,2 DMIPS**, уровня 386 — и при этом ноутбук работает как обычно → [Micro Claude OS](demo/README.md#ru) · [числа](docs/DHRYSTONE.md#ru)
+>
 > ⚠️ **На настоящем ноутбуке подтверждена только часть результата, а самой прошивки здесь нет** — см. [пределы](#limits-ru) и [права](#note-ru).
 
-**На этой странице:** [с чего начать](#intro-ru) · [🔥 игра внутри контроллера](#progar-ru) · [🤖 нейросети](#ai-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [**проверено на живой плате**](#measured-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [что дальше](#next-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
+**На этой странице:** [с чего начать](#intro-ru) · [🔥 игра внутри контроллера](#progar-ru) · [🕹️ Micro Claude OS и Dhrystone](#demo-ru) · [🤖 нейросети](#ai-ru) · [повторить за 5 минут](#reproduce-ru) · [что получилось](#results-ru) · [**проверено на живой плате**](#measured-ru) · [пять версий прошивки](#versions-ru) · [проект, из которого это выросло](#project-ru) · [ремонты](#repairs-ru) · [как к этому пришли](#how-ru) · [что дальше](#next-ru) · [словами владельца](#words-ru) · [похожие проекты](#related-ru) · [пределы](#limits-ru) · [для разработчиков](#dev-ru) · [права и риски](#note-ru)
 
 ---
 
@@ -520,6 +540,22 @@ License: [MIT](LICENSE), code and documents only. References: [THIRD-PARTY.md](T
 > 31 декабря 2026 года **PROGAR**, наш собственный шутер в духе Doom, запустился на настоящем ASUS X415EA. Мир, стены, врагов и клавиши считает **ITE IT5125**, маленькая микросхема, которая опрашивает клавиатуру и заряжает батарею, причём обе эти работы она продолжает. Около 15 кадров в секунду, 11,7 КБ кода, 804 байта памяти. От первой мысли о симуляции до этой картинки прошло около шестнадцати часов.
 >
 > 🎬 **[Смотреть видео](https://www.youtube.com/watch?v=xEATdScgVQU)** · 📖 **[Как устроено и как повторить](progar/README.md#ru)** · ⬇️ **[Файлы и скрипты](https://github.com/Rom1ko315/ite-ec-emulator/releases/latest)**
+
+<a id="demo-ru"></a>
+
+> # 🕹️ Это выросло в маленькую систему, а бенчмарк закрыл вопрос про «486»
+> ## «Micro Claude OS»: заставка, меню и приложения (шутер, игра с проводом, Dhrystone, Морзе, консоль) в пустом хвосте прошивки мультиконтроллера. И ноутбук при этом работает совершенно обычно — клавиатура, заряд и всё остальное.
+>
+> 1 января 2027 объединённый образ запустился на настоящем ASUS X415EA. На той же микросхеме прошёл и **Dhrystone 2.1**, классический бенчмарк: мультиконтроллер намерил около **4,2 DMIPS** — не 486, как предполагалось на видео, а ближе к **386**. Core i3 рядом примерно в **4 200×** быстрее.
+>
+> | Процессор | DMIPS | |
+> |---|---:|---|
+> | Core i3-1115G4, одно ядро | ≈17 840 | замер здесь |
+> | 486DX-40 | ≈20 | пересчёт от соседей |
+> | **ITE IT5125E** | **≈4,2** | **замер здесь** |
+> | 386DX-40, без оптимизации | ≈4,5 | справочно |
+>
+> 📖 **[Micro Claude OS: как устроено и как повторить](demo/README.md#ru)** · 📊 **[Dhrystone: ITE против 386, 486 и Core i3](docs/DHRYSTONE.md#ru)** · 🖼️ **[Фото с ноутбука](docs/GALLERY.md#ru)**
 
 <a id="ai-ru"></a>
 

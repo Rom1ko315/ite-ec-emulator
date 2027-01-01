@@ -35,6 +35,10 @@ The game, its level and its pictures were made for this project. No code or data
 `progar/src/server_tan.h` shows Server-tan from [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). She (her name, her look, her drawings) is a character of [Rom1ko315](https://github.com/Rom1ko315), the owner of this project, created with the help of AI (Claude); she is not covered by the MIT license and has her own, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Building from the sources needs Zig (the `ziglang` package), which is not included. The ready files contain only our own code.
 
+## Dhrystone
+
+The **Dhrystone 2.1** benchmark was written by **Reinhold P. Weicker** and is freely usable (public domain). `demo/src/dhry.h`, `dhry_1.c` and `dhry_2.c` are our own implementation that follows its published rules — two files kept apart, no inlining, `strcpy`/`strcmp` as ordinary functions — adapted so the same text compiles for the controller (NDS32), the Core i3 (x86-64 UEFI) and a PC. One deliberate change is documented in the header: the 50×50 array is trimmed because 10 KB do not fit in the chip, and the instruction count per loop is unchanged. The numbers and method are in [docs/DHRYSTONE.md](docs/DHRYSTONE.md).
+
 ---
 
 # 🇷🇺 Сторонние материалы
@@ -57,3 +61,5 @@ Building from the sources needs Zig (the `ziglang` package), which is not includ
 **PROGAR.** Игра, уровень и картинки сделаны для этого проекта. Кода и данных id Software или других игр в ней нет.
 В `progar/src/server_tan.h` — Сервер-тян из [zhelezo-os](https://github.com/Rom1ko315/zhelezo-os). Она (имя, внешность, рисунки) — персонаж [Rom1ko315](https://github.com/Rom1ko315), владельца этого проекта, создана с помощью ИИ (Claude); лицензия MIT на неё не распространяется, у неё своя, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ru).
 Для сборки из исходников нужен Zig (пакет `ziglang`), здесь его нет. В готовых файлах только наш код.
+
+**Dhrystone.** Бенчмарк **Dhrystone 2.1** написал **Reinhold P. Weicker**, он свободно используется (public domain). `demo/src/dhry.h`, `dhry_1.c` и `dhry_2.c` — наша собственная реализация по его опубликованным правилам: два файла врозь, без инлайна, `strcpy`/`strcmp` как обычные функции, приспособленная так, чтобы один и тот же текст собирался для мультиконтроллера (NDS32), Core i3 (x86-64 UEFI) и ПК. Одно намеренное изменение описано в заголовке: массив 50×50 урезан, потому что 10 КБ в микросхему не влезают, а число команд на оборот не меняется. Числа и метод — в [docs/DHRYSTONE.md](docs/DHRYSTONE.md).

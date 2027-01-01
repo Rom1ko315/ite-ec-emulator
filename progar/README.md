@@ -83,7 +83,7 @@ The i3 holds no game state. It does not know where the player is, does not send 
 
 At 200 passes per second the controller finishes about 22 frames a second. The screen shows 15, so roughly a third is lost on the way to the display, in reading and drawing. We have not measured which of the two costs more. So the slow part here is, funnily enough, the side of the Core i3.
 
-The owner compares the controller with a 486. That is an impression, not a measurement: the clock of its core is still unknown to us.
+The owner compares the controller with a 486. We later measured it with Dhrystone: it lands closer to a **386** (about 4.2 DMIPS), and a 486 is several times faster — [the numbers and the method](../docs/DHRYSTONE.md). The clock of its core is still unknown to us; the DMIPS figure is a real measurement, the clock is not.
 
 <a id="how-en"></a>
 
@@ -416,7 +416,7 @@ PROGAR — наша собственная игра в духе классиче
 
 При 200 проходах мультиконтроллер заканчивает около 22 кадров в секунду. На экране их 15, то есть примерно треть теряется по дороге к дисплею, на чтении и рисовании. Что из них дороже, мы не измеряли. Забавно, но медленная сторона тут та, где Core i3.
 
-Владелец сравнивает мультиконтроллер с 486-м процессором. Это впечатление, а не замер: частоту его ядра мы до сих пор не знаем.
+Владелец сравнивает мультиконтроллер с 486-м процессором. Позже мы измерили его бенчмарком Dhrystone: он оказался ближе к **386-му** (около 4,2 DMIPS), а 486-й в несколько раз быстрее — [числа и метод](../docs/DHRYSTONE.md#ru). Частоту ядра мы по-прежнему не знаем; сам DMIPS — настоящий замер, а частота нет.
 
 <a id="how-ru"></a>
 
