@@ -86,20 +86,9 @@ In one line: the ITE measured about **4.2 DMIPS**, the Core i3-1115G4 on one cor
 
 ## The message at the end, and a note for the curious
 
-Finish PROGAR and the Core i3 draws a closing screen. The text, word for word from the source:
+Finish PROGAR and the Core i3 draws a closing screen with a short message — a few lines for the people who got this far, the enthusiasts and the skeptics alike. We are not printing it here: reach the end and read it yourself, or, if you are impatient, dig it out as below.
 
-```
-NOTHING HERE WAS MADE FOR THIS.
-IT RAN ANYWAY.
-THE ONLY LIMITS WERE IN YOUR HEAD.
-
-one repairer and a few machines that think,
-in a single day.
-thank you - to the neural networks that
-made the impossible feel simple.
-```
-
-**For people who take things apart:** the same message is also stored as a plain ASCII string in two places — inside the Core i3's UEFI program, and in the tail of the controller blob. Run `strings` over either the `.EFI` file or a dump of the chip and it is there to find. The victory screen itself has only been seen in the emulator so far.
+**For people who take things apart:** that message is also stored as a plain ASCII string in two places — inside the Core i3's UEFI program, and in the tail of the controller blob. Run `strings` over either the `.EFI` file or a dump of the chip and it is there to find. The victory screen itself has only been seen in the emulator so far.
 
 <a id="magic-en"></a>
 
@@ -306,20 +295,9 @@ DRAW 11 FPS    CONTROL ~208 FPS
 
 ## Послание в конце и находка для любопытных
 
-Пройдите PROGAR — и Core i3 рисует финальный экран. Текст, слово в слово из исходника (он на английском):
+Пройдите PROGAR — и Core i3 рисует финальный экран с коротким посланием — несколько строк тем, кто дошёл: энтузиастам и скептикам. Приводить его здесь не будем: дойдите до конца и прочтите сами, а нетерпеливые найдут его способом ниже.
 
-```
-NOTHING HERE WAS MADE FOR THIS.
-IT RAN ANYWAY.
-THE ONLY LIMITS WERE IN YOUR HEAD.
-
-one repairer and a few machines that think,
-in a single day.
-thank you - to the neural networks that
-made the impossible feel simple.
-```
-
-**Для тех, кто любит копаться:** то же послание лежит ещё и простой ASCII-строкой в двух местах — внутри UEFI-программы Core i3 и в хвосте блоба мультиконтроллера. Запустите `strings` по файлу `.EFI` или по дампу микросхемы — и оно найдётся. Сам победный экран мы пока видели только в эмуляторе.
+**Для тех, кто любит копаться:** это послание лежит ещё и простой ASCII-строкой в двух местах — внутри UEFI-программы Core i3 и в хвосте блоба мультиконтроллера. Запустите `strings` по файлу `.EFI` или по дампу микросхемы — и оно найдётся. Сам победный экран мы пока видели только в эмуляторе.
 
 <a id="magic-ru"></a>
 
