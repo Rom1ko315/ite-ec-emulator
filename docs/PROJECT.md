@@ -326,10 +326,6 @@ There was. Three models worked separately for 20–28 minutes, each wrote its ow
 
 > "Amazing, I'm impressed."
 
-> "If this is used in work, then in theory it really should take diagnostics to a completely higher level: if they managed the EC, then network, sound and other chips could, say, be calculated too, in theory, if there is a data sheet and a logic diagram."
-
-**Here the agent had to slow down, and it is worth repeating.** The controller worked out because we had *its firmware*: the program itself told us what the chip does. For a network or sound chip there is usually no such file. From a data sheet one can calculate the *conditions* a chip needs, such as supplies, resets and clocks, but not its inner logic. And of everything the emulator says, only the keys have so far agreed with real hardware.
-
 The owner proposed to publish the emulator separately:
 
 > "…I think this is really quite worthy."
@@ -346,9 +342,7 @@ The limit of this result: it is the same program in five versions, for the same 
 
 **It has.** Running the closed firmware of a laptop's controller on a computer is not a new idea: [ecsim](https://github.com/system76/ecsim) by System76 has done it since 2019, for controllers with another processor core. Separate functions of an ITE firmware with the same NDS32 core have been run too. What we did not find is only this combination: a full run of such firmware with a made-up board, for the sake of a repair, and three independent emulators compared with each other and partly with a real laptop. The search was limited, so "we did not find it" does not mean "it does not exist". The list is in the [README](../README.md#related-en).
 
-> "The main thing is that it's clearly described how to repeat this."
-
-That is what [REPRODUCE.md](REPRODUCE.md) is for.
+How to repeat all of it, step by step, is in [REPRODUCE.md](REPRODUCE.md).
 
 <a id="next-en"></a>
 
@@ -689,10 +683,6 @@ That is what [REPRODUCE.md](REPRODUCE.md) is for.
 
 > «Удивительно, я впечатлён».
 
-> «Если это использовать в работе — то это прям должно, в теории, вывести процесс диагностики на совершенно более высокий уровень, ведь если потянули ЕС, то можно и, условно, сеть, звук и прочие микрухи просчитывать, в теории, если будет даташит и логическая схема».
-
-**Здесь агенту пришлось притормозить, и это стоит повторить.** С мультиконтроллером вышло потому, что была *его прошивка*: программа сама рассказала, что делает микросхема. У микросхем сети и звука такого файла обычно нет. По даташиту можно посчитать *условия* работы, то есть питания, сбросы и частоты, но не внутреннюю логику. А из всего, что говорит эмулятор, с настоящим железом пока сошлись только клавиши.
-
 Владелец предложил выложить эмулятор отдельно:
 
 > «…я считаю, что это прям весьма достойно».
@@ -709,9 +699,7 @@ That is what [REPRODUCE.md](REPRODUCE.md) is for.
 
 **Есть.** Запускать закрытую прошивку мультиконтроллера ноутбука на компьютере придумали не мы: [ecsim](https://github.com/system76/ecsim) от System76 делает это с 2019 года, для контроллеров с другим процессорным ядром. Отдельные функции прошивки ITE на том же ядре NDS32 тоже уже выполняли. Не нашли мы только такое сочетание: полный прогон подобной прошивки с выдуманной платой ради ремонта и три независимых эмулятора, сверенных между собой и частично с настоящим ноутбуком. Искали ограниченно, поэтому «не нашли» не значит «не существует». Список — в [README](../README.md#related-ru).
 
-> «Главное, чтоб понятно было описано, как повторить это».
-
-Для этого и написан [REPRODUCE.md](REPRODUCE.md#ru).
+Как всё это повторить, шаг за шагом, — в [REPRODUCE.md](REPRODUCE.md#ru).
 
 <a id="next-ru"></a>
 
